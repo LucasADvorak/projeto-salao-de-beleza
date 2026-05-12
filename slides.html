@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A227;--gold-light:#F5D580;--gold-dark:#8B6914;
+  --dark:#1A1A1A;--dark2:#242424;--dark3:#2e2e2e;
+  --white:#FFFFFF;--gray:#888;--light:#F5F5F0;
+  --font-h:'Georgia',serif;--font-b:'Inter',system-ui,sans-serif;
+}
+html,body{height:100%;}
+body{font-family:var(--font-b);background:#111;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:100dvh;padding:10px 12px;overflow:hidden;}
+.deck{width:100%;max-width:none;flex:1;display:flex;flex-direction:column;min-height:0;}
+.slide-viewport{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:stretch;}
+.slide{display:none;background:var(--dark);border-radius:12px;overflow:auto;position:relative;border:1px solid #333;scrollbar-gutter:stable;flex:1;width:100%;min-height:0;max-height:none;}
+.slide.active{display:flex;}
+
+.slide::-webkit-scrollbar{width:8px;height:8px;}
+.slide::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:8px;}
+.slide::-webkit-scrollbar-track{background:#151515;}
+
+/* progress */
+.progress-bar{width:100%;height:3px;background:#222;margin-bottom:8px;border-radius:2px;overflow:hidden;flex-shrink:0;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));border-radius:2px;transition:width .4s ease;}
+
+/* nav */
+.nav-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:12px;flex-shrink:0;}
+.nav-btn{background:none;border:1px solid #444;color:var(--gray);padding:7px 18px;border-radius:6px;cursor:pointer;font-size:12px;font-family:var(--font-b);transition:all .2s;}
+.nav-btn:hover{border-color:var(--gold);color:var(--gold);}
+.nav-btn:disabled{opacity:.3;cursor:default;}
+.slide-counter{font-size:12px;color:var(--gray);letter-spacing:.5px;}
+.dot-row{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:min(520px,100%);}
+.dot{width:7px;height:7px;border-radius:50%;background:#444;cursor:pointer;transition:all .2s;flex-shrink:0;}
+.dot.active{background:var(--gold);transform:scale(1.2);}
+
+/* ── decorative elements ── */
+.gold-line{position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(180deg,var(--gold-dark),var(--gold-light),var(--gold-dark));}
+.circle-deco{position:absolute;border-radius:50%;border:1px solid rgba(201,162,39,.12);}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold-light);font-size:9px;letter-spacing:2px;padding:3px 10px;border-radius:2px;margin-bottom:12px;}
+
+/* ── SLIDE 1 — CAPA ── */
+#s1{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+#s1 .bg-grad{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(201,162,39,.08) 0%,transparent 70%);}
+#s1 .logo-big{width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F5D580,#C9A227 50%,#8B6914);display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:38px;color:var(--dark);font-weight:700;border:2px solid rgba(245,213,128,.4);margin-bottom:20px;position:relative;z-index:1;}
+#s1 h1{font-family:var(--font-h);font-size:28px;font-weight:400;color:var(--white);margin-bottom:6px;position:relative;z-index:1;}
+#s1 h1 span{color:var(--gold-light);}
+#s1 p{color:var(--gray);font-size:12px;letter-spacing:1px;position:relative;z-index:1;margin-bottom:24px;}
+#s1 .tagline{color:var(--gold-light);font-family:var(--font-h);font-size:14px;font-style:italic;position:relative;z-index:1;}
+
+/* ── SLIDE 2 — PROBLEMA ── */
+#s2{flex-direction:column;justify-content:flex-start;padding:40px 48px;}
+#s2 h2{font-family:var(--font-h);font-size:22px;font-weight:400;color:var(--white);margin-bottom:6px;}
+#s2 .divider{width:36px;height:2px;background:var(--gold);margin-bottom:28px;}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.prob-card{background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:16px;}
+.prob-icon{font-size:22px;margin-bottom:8px;}
+.prob-title{font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.prob-desc{font-size:11px;color:var(--gray);line-height:1.6;}
+.prob-stat{font-size:18px;font-weight:700;color:var(--gold-light);margin-top:8px;}
+
+/* ── SLIDE 3 — SOLUÇÃO ── */
+#s3{flex-direction:column;justify-content:flex-start;padding:40px 48px;}
+#s3 h2{font-family:var(--font-h);font-size:22px;font-weight:400;color:var(--white);margin-bottom:6px;}
+#s3 .divider{width:36px;height:2px;background:var(--gold);margin-bottom:28px;}
+.sol-items{display:flex;flex-direction:column;gap:12px;}
+.sol-item{display:flex;align-items:center;gap:16px;background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:14px 18px;}
+.sol-num{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+.sol-content{min-width:0;flex:1;}
+.sol-name{font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px;}
+.sol-desc{font-size:11px;color:var(--gray);}
+.sol-tag{margin-left:auto;font-size:9px;padding:3px 8px;border-radius:20px;background:rgba(201,162,39,.15);color:var(--gold-light);flex-shrink:0;}
+
+/* ── SLIDE 4 — IDENTIDADE VISUAL ── */
+#s4{flex-direction:row;}
+#s4 .left{width:52%;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;}
+#s4 .right{width:48%;padding:32px 24px;display:flex;flex-direction:column;justify-content:center;}
+#s4 h2{font-family:var(--font-h);font-size:20px;font-weight:400;color:var(--white);margin-bottom:6px;}
+#s4 .divider{width:36px;height:2px;background:var(--gold);margin-bottom:20px;}
+.color-row{display:flex;gap:8px;margin-bottom:16px;}
+.color-swatch{border-radius:6px;height:44px;display:flex;align-items:flex-end;padding:4px 8px;}
+.color-label{font-size:9px;font-weight:600;}
+.font-demo{background:#1e1e1e;border-radius:8px;padding:14px;margin-bottom:12px;}
+.font-name{font-size:9px;color:var(--gray);letter-spacing:1px;margin-bottom:4px;}
+.font-sample{color:var(--white);}
+.logo-showcase{background:#111;border-radius:12px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.logo-big2{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F5D580,#C9A227 50%,#8B6914);display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:34px;color:var(--dark);font-weight:700;border:2px solid rgba(245,213,128,.5);}
+.logo-name{font-family:var(--font-h);font-size:13px;color:var(--gold-light);letter-spacing:1.5px;line-height:1.25;text-align:center;max-width:240px;}
+.logo-sub{font-size:9px;color:var(--gray);letter-spacing:2px;}
+.dark-badge{background:var(--dark2);border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:10px;}
+.light-badge{background:#F5F5F0;border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:10px;}
+.light-badge .logo-small{border:2px solid rgba(139,105,20,.4);}
+.logo-small{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F5D580,#C9A227 50%,#8B6914);display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:16px;color:var(--dark);font-weight:700;}
+.dark-badge span{font-family:var(--font-h);font-size:11px;color:var(--gold-light);letter-spacing:1px;}
+.light-badge span{font-family:var(--font-h);font-size:11px;color:var(--gold-dark);letter-spacing:1px;}
+
+/* ── SLIDE 5 — SITE ── */
+#s5{flex-direction:column;padding:28px 40px;}
+#s5 h2{font-family:var(--font-h);font-size:20px;font-weight:400;color:var(--white);margin-bottom:6px;}
+#s5 .divider{width:36px;height:2px;background:var(--gold);margin-bottom:20px;}
+.site-preview{background:#111;border-radius:12px;overflow:hidden;flex:1;display:flex;flex-direction:column;}
+.site-topbar{background:#1a1a1a;border-bottom:1px solid #333;padding:8px 14px;display:flex;align-items:center;gap:8px;}
+.dots-chrome{display:flex;gap:5px;}.dot-c{width:8px;height:8px;border-radius:50%;}
+.url-bar{flex:1;background:#2a2a2a;border-radius:4px;padding:3px 10px;font-size:9px;color:#888;margin:0 10px;}
+.site-hero-mini{background:var(--dark);padding:18px 20px;text-align:center;}
+.site-hero-mini h3{font-family:var(--font-h);font-size:14px;color:var(--white);margin-bottom:4px;}
+.site-hero-mini p{font-size:9px;color:var(--gray);margin-bottom:10px;}
+.mini-btn{background:var(--gold);color:var(--dark);border:none;padding:5px 14px;border-radius:3px;font-size:9px;font-weight:700;cursor:default;}
+.site-services-mini{padding:14px 20px;}
+.site-services-mini p{font-size:9px;color:var(--gray);margin-bottom:8px;font-weight:600;letter-spacing:.5px;}
+.mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.mini-card{background:#1e1e1e;border:1px solid #333;border-radius:6px;padding:8px;font-size:9px;color:#ccc;}
+.mini-card .mini-price{color:var(--gold-light);font-weight:700;font-size:10px;margin-top:4px;}
+.site-features{display:flex;flex-direction:column;gap:8px;padding-left:24px;}
+.feat-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--white);}
+.feat-check{width:18px;height:18px;border-radius:50%;background:rgba(201,162,39,.15);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--gold);flex-shrink:0;}
+.s5-layout{display:flex;gap:20px;flex:1;align-items:center;}
+
+/* ── SLIDE 6 — AGENDAMENTO ── */
+#s6{flex-direction:row;}
+#s6 .left{flex:1;padding:32px 28px;display:flex;flex-direction:column;justify-content:center;}
+#s6 .right{width:48%;background:#111;display:flex;align-items:center;justify-content:center;padding:20px;}
+#s6 h2{font-family:var(--font-h);font-size:20px;font-weight:400;color:var(--white);margin-bottom:6px;}
+#s6 .divider{width:36px;height:2px;background:var(--gold);margin-bottom:18px;}
+.flow-steps{display:flex;flex-direction:column;gap:10px;}
+.flow-step{display:flex;align-items:center;gap:12px;}
+.flow-num{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.flow-text{min-width:0;flex:1;}
+.flow-title{font-size:12px;font-weight:600;color:var(--white);}
+.flow-sub{font-size:10px;color:var(--gray);}
+.flow-connector{width:2px;height:10px;background:#333;margin-left:13px;}
+.booking-mini{background:var(--dark2);border-radius:12px;padding:16px;width:200px;}
+.bm-title{font-size:10px;font-weight:600;color:var(--white);margin-bottom:10px;}
+.bm-step-dots{display:flex;gap:4px;margin-bottom:12px;}
+.bm-dot{height:3px;border-radius:2px;flex:1;}
+.bm-service{border:1.5px solid var(--gold);background:rgba(201,162,39,.08);border-radius:6px;padding:8px;margin-bottom:6px;}
+.bm-service-name{font-size:10px;font-weight:600;color:var(--white);}
+.bm-service-price{font-size:10px;color:var(--gold-light);}
+.bm-slot-row{display:flex;gap:4px;flex-wrap:wrap;}
+.bm-slot{border:1px solid #444;border-radius:4px;padding:3px 6px;font-size:9px;color:#888;}
+.bm-slot.sel{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:700;}
+.bm-notif{background:#1a2e1a;border:1px solid #2a5a2a;border-radius:6px;padding:7px;margin-top:8px;font-size:9px;color:#4caf50;}
+
+/* ── SLIDE 7 — DASHBOARD ── */
+#s7{flex-direction:column;padding:28px 40px;}
+#s7 h2{font-family:var(--font-h);font-size:20px;font-weight:400;color:var(--white);margin-bottom:6px;}
+#s7 .divider{width:36px;height:2px;background:var(--gold);margin-bottom:18px;}
+.dash-mini{background:#111;border-radius:12px;overflow:hidden;flex:1;}
+.dash-mini-top{display:flex;}
+.dash-mini-sidebar{width:90px;background:#1a1a1a;border-right:1px solid #333;padding:10px 0;}
+.dash-mini-logo{padding:6px 10px 10px;border-bottom:1px solid #333;margin-bottom:6px;}
+.dash-mini-logo p{font-size:9px;color:var(--gold-light);font-family:var(--font-h);}
+.dash-mini-nav button{display:block;width:100%;padding:6px 10px;background:none;border:none;color:#666;font-size:9px;text-align:left;cursor:default;font-family:var(--font-b);border-left:2px solid transparent;}
+.dash-mini-nav button.a{color:var(--gold-light);border-left-color:var(--gold);background:rgba(201,162,39,.06);}
+.dash-mini-main{flex:1;padding:12px;}
+.dm-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;}
+.dm-metric{background:var(--dark2);border-radius:6px;padding:8px;}
+.dm-label{font-size:8px;color:#666;margin-bottom:2px;}
+.dm-val{font-size:14px;font-weight:700;color:var(--white);}
+.dm-delta{font-size:8px;color:#4caf50;}
+.dm-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.dm-card{background:var(--dark2);border-radius:6px;padding:8px;}
+.dm-card-title{font-size:9px;font-weight:600;color:var(--white);margin-bottom:6px;}
+.dm-agenda-item{display:flex;align-items:center;gap:5px;margin-bottom:4px;}
+.dm-time{font-size:8px;color:#666;min-width:28px;}
+.dm-dot{width:5px;height:5px;border-radius:50%;}
+.dm-name{font-size:8px;color:#ccc;}
+.dm-bars{display:flex;align-items:flex-end;gap:3px;height:42px;}
+.dm-bar{flex:1;border-radius:2px 2px 0 0;background:var(--gold);opacity:.7;}
+
+/* ── SLIDE 8 — SEO + ANALYTICS ── */
+#s8{flex-direction:column;padding:28px 40px;}
+#s8 h2{font-family:var(--font-h);font-size:20px;font-weight:400;color:var(--white);margin-bottom:6px;}
+#s8 .divider{width:36px;height:2px;background:var(--gold);margin-bottom:18px;}
+.sa-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;flex:1;}
+.sa-card{background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:14px;}
+.sa-card-title{font-size:10px;font-weight:600;color:var(--gray);letter-spacing:.5px;margin-bottom:10px;}
+.score-big{font-size:36px;font-weight:700;color:var(--gold-light);text-align:center;margin:6px 0;}
+.score-label{font-size:9px;color:var(--gray);text-align:center;}
+.kw-item{display:flex;justify-content:space-between;font-size:10px;margin-bottom:5px;color:#ccc;}
+.kw-pos{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;}
+.green-pos{background:#1a3a1a;color:#4caf50;}
+.orange-pos{background:#3a2a1a;color:#ff9800;}
+.metric-mini{display:flex;justify-content:space-between;font-size:10px;color:#ccc;margin-bottom:5px;align-items:center;}
+.metric-mini span:last-child{font-weight:700;color:var(--gold-light);}
+.funnel-mini{display:flex;flex-direction:column;gap:4px;}
+.fm-row{display:flex;align-items:center;gap:5px;}
+.fm-label{font-size:9px;color:#888;min-width:44px;}
+.fm-bar{height:5px;background:var(--gold);border-radius:2px;opacity:.8;}
+.fm-pct{font-size:9px;font-weight:700;color:var(--gold-light);}
+
+/* ── SLIDE 9 — CRONOGRAMA ── */
+#s9{flex-direction:column;padding:28px 40px;}
+#s9 h2{font-family:var(--font-h);font-size:20px;font-weight:400;color:var(--white);margin-bottom:6px;}
+#s9 .divider{width:36px;height:2px;background:var(--gold);margin-bottom:18px;}
+.timeline{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;}
+.tl-row{display:flex;align-items:center;gap:0;}
+.tl-label{font-size:10px;color:var(--gray);min-width:70px;text-align:right;padding-right:12px;}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.tl-line{height:2px;flex:1;margin:0 2px;}
+.tl-bar-wrap{display:flex;align-items:center;gap:8px;min-width:400px;}
+.tl-bar{height:24px;border-radius:4px;display:flex;align-items:center;padding:0 10px;font-size:9px;font-weight:600;color:var(--dark);white-space:nowrap;}
+.tl-weeks{font-size:9px;color:#666;white-space:nowrap;}
+
+/* ── SLIDE 10 — INVESTIMENTO ── */
+#s10{flex-direction:column;justify-content:flex-start;padding:40px 48px;}
+#s10 h2{font-family:var(--font-h);font-size:22px;font-weight:400;color:var(--white);margin-bottom:6px;}
+#s10 .divider{width:36px;height:2px;background:var(--gold);margin-bottom:24px;}
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.inv-card{background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:18px;}
+.inv-title{font-size:11px;color:var(--gray);letter-spacing:.5px;margin-bottom:12px;font-weight:600;}
+.inv-row{display:flex;justify-content:space-between;font-size:11px;padding:5px 0;border-bottom:1px solid #2a2a2a;color:#ccc;}
+.inv-row:last-child{border:none;}
+.inv-total{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--white);margin-top:10px;padding-top:10px;border-top:1px solid #444;}
+.inv-total span:last-child{color:var(--gold-light);}
+.roi-card{background:linear-gradient(135deg,#1a1505,#2a2008);border:1px solid rgba(201,162,39,.3);border-radius:10px;padding:18px;grid-column:span 2;}
+.roi-title{font-size:11px;color:var(--gold);letter-spacing:.5px;margin-bottom:12px;font-weight:600;}
+.roi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.roi-item{text-align:center;}
+.roi-val{font-size:18px;font-weight:700;color:var(--gold-light);}
+.roi-desc{font-size:9px;color:var(--gray);margin-top:2px;}
+
+/* ── SLIDE 11 — CTA FINAL ── */
+#s11{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+#s11 .bg-grad{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,162,39,.06) 0%,transparent 70%);}
+#s11 .logo-big{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F5D580,#C9A227 50%,#8B6914);display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:28px;color:var(--dark);font-weight:700;border:2px solid rgba(245,213,128,.4);margin-bottom:18px;position:relative;z-index:1;}
+#s11 h1{font-family:var(--font-h);font-size:24px;font-weight:400;color:var(--white);margin-bottom:8px;position:relative;z-index:1;}
+#s11 p{color:var(--gray);font-size:13px;position:relative;z-index:1;margin-bottom:28px;max-width:360px;}
+.next-steps{display:flex;gap:12px;position:relative;z-index:1;}
+.ns-item{background:#1e1e1e;border:1px solid #333;border-radius:8px;padding:12px 18px;font-size:11px;color:var(--white);text-align:center;}
+.ns-num{font-size:18px;color:var(--gold);font-weight:700;margin-bottom:4px;}
+
+/* ── RESPONSIVE: avoid cropped content ── */
+@media (max-width: 760px){
+  body{padding:8px;overflow:auto;}
+  .deck{min-height:min-content;}
+  .slide-viewport{flex:0 1 auto;min-height:min(70dvh,520px);}
+  .slide{min-height:min(70dvh,520px);}
+  #s2,#s3,#s10{padding:22px 18px;}
+  #s5,#s7,#s8,#s9{padding:22px 18px;}
+  .prob-grid{grid-template-columns:1fr;}
+  .sol-item{gap:12px;padding:12px 12px;}
+  .sol-tag{margin-left:0;}
+  #s4{flex-direction:column;}
+  #s4 .left,#s4 .right{width:100%;}
+  #s6{flex-direction:column;}
+  #s6 .right{width:100%;}
+  .booking-mini{width:100%;max-width:320px;}
+  .s5-layout{flex-direction:column;}
+  .site-features{padding-left:0;}
+  .mini-cards{grid-template-columns:1fr;}
+  .dm-metrics{grid-template-columns:1fr 1fr;}
+  .dm-grid{grid-template-columns:1fr;}
+  .sa-grid{grid-template-columns:1fr 1fr;}
+  .timeline{gap:10px;}
+  .tl-label{min-width:64px;padding-right:8px;}
+  .tl-bar-wrap{min-width:0;flex:1;}
+  .tl-weeks{white-space:normal;line-height:1.3;}
+  .inv-grid{grid-template-columns:1fr;}
+  .roi-card{grid-column:auto;}
+  .roi-grid{grid-template-columns:1fr;gap:8px;}
+  .next-steps{flex-wrap:wrap;justify-content:center;}
+  .dot-row{max-width:220px;}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="progress-bar"><div class="progress-fill" id="progress" style="width:9.09%"></div></div>
+
+  <div class="slide-viewport">
+
+  <!-- SLIDE 1 — CAPA -->
+  <div class="slide active" id="s1">
+    <div class="bg-grad"></div>
+    <div class="circle-deco" style="width:300px;height:300px;top:-80px;right:-80px;"></div>
+    <div class="circle-deco" style="width:200px;height:200px;bottom:-60px;left:-60px;"></div>
+    <div class="logo-big">R</div>
+    <div class="badge">PROPOSTA COMERCIAL · 2026</div>
+    <h1>Transformação Digital<br><span>da Beleza Rara</span></h1>
+    <p style="margin-top:8px;">Site · Agendamento · Dashboard · SEO · Analytics</p>
+    <div class="tagline" style="margin-top:20px;">"Da primeira visita à fidelização — tudo integrado"</div>
+  </div>
+
+  <!-- SLIDE 2 — PROBLEMA -->
+  <div class="slide" id="s2">
+    <div class="gold-line"></div>
+    <div class="badge">O CENÁRIO ATUAL</div>
+    <h2>O problema que vamos resolver</h2>
+    <div class="divider"></div>
+    <div class="prob-grid">
+      <div class="prob-card">
+        <div class="prob-icon">📱</div>
+        <div class="prob-title">Agendamento pelo WhatsApp</div>
+        <div class="prob-desc">Mensagens perdidas, horários duplicados e clientes sem confirmação automática.</div>
+        <div class="prob-stat">Caos operacional</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">🌐</div>
+        <div class="prob-title">Sem presença digital</div>
+        <div class="prob-desc">Salões concorrentes aparecem no Google; a Beleza Rara ainda não está no mapa digital.</div>
+        <div class="prob-stat">Clientes perdidos</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">📊</div>
+        <div class="prob-title">Sem visibilidade de dados</div>
+        <div class="prob-desc">Não há como saber quais serviços geram mais receita ou quantos clientes voltaram.</div>
+        <div class="prob-stat">Decisões no escuro</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">📅</div>
+        <div class="prob-title">No-show sem controle</div>
+        <div class="prob-desc">Clientes que não comparecem sem lembrete — horário perdido, receita zero.</div>
+        <div class="prob-stat">Até 20% dos horários</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — SOLUÇÃO -->
+  <div class="slide" id="s3">
+    <div class="gold-line"></div>
+    <div class="badge">A SOLUÇÃO</div>
+    <h2>Um sistema completo e integrado</h2>
+    <div class="divider"></div>
+    <div class="sol-items">
+      <div class="sol-item">
+        <div class="sol-num">1</div>
+        <div class="sol-content"><div class="sol-name">Site Profissional</div><div class="sol-desc">Presença digital elegante, mobile-first, com galeria e portfólio</div></div>
+        <div class="sol-tag">Identidade</div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-num">2</div>
+        <div class="sol-content"><div class="sol-name">Agendamento Online 24h</div><div class="sol-desc">Clientes agendam sozinhos — confirmação automática no WhatsApp</div></div>
+        <div class="sol-tag">Operacional</div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-num">3</div>
+        <div class="sol-content"><div class="sol-name">Dashboard de Gestão</div><div class="sol-desc">Agenda, receita, clientes e relatórios em um painel simples</div></div>
+        <div class="sol-tag">Controle</div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-num">4</div>
+        <div class="sol-content"><div class="sol-name">SEO + Google</div><div class="sol-desc">Aparecer no top 3 do Google para buscas locais de beleza</div></div>
+        <div class="sol-tag">Crescimento</div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-num">5</div>
+        <div class="sol-content"><div class="sol-name">Analytics em Tempo Real</div><div class="sol-desc">Funil de conversão, origem de clientes e relatório semanal automático</div></div>
+        <div class="sol-tag">Inteligência</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — IDENTIDADE VISUAL -->
+  <div class="slide" id="s4">
+    <div class="left">
+      <div class="logo-showcase">
+        <div class="logo-big2">R</div>
+        <div class="logo-name">BELEZA RARA</div>
+        <div class="logo-sub">PROFISSIONAL HAIR</div>
+      </div>
+      <div class="dark-badge">
+        <div class="logo-small">R</div>
+        <span>BELEZA RARA</span>
+      </div>
+      <div class="light-badge">
+        <div class="logo-small">R</div>
+        <span style="color:var(--gold-dark);">BELEZA RARA</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="badge">IDENTIDADE VISUAL</div>
+      <h2>Design extraído da sua logo</h2>
+      <div class="divider"></div>
+      <div style="font-size:10px;color:var(--gray);margin-bottom:8px;letter-spacing:.5px;">PALETA DE CORES</div>
+      <div class="color-row">
+        <div class="color-swatch" style="background:#C9A227;flex:2;"><span class="color-label" style="color:#1a1a1a;">Dourado Principal</span></div>
+        <div class="color-swatch" style="background:#F5D580;flex:1.5;"><span class="color-label" style="color:#1a1a1a;">Dourado Claro</span></div>
+        <div class="color-swatch" style="background:#8B6914;flex:1;"><span class="color-label" style="color:#F5D580;">Escuro</span></div>
+        <div class="color-swatch" style="background:#1A1A1A;flex:1.5;border:1px solid #333;"><span class="color-label" style="color:#888;">Fundo Dark</span></div>
+      </div>
+      <div style="font-size:10px;color:var(--gray);margin-bottom:8px;letter-spacing:.5px;">TIPOGRAFIA</div>
+      <div class="font-demo">
+        <div class="font-name">TITULOS — GEORGIA SERIF</div>
+        <div class="font-sample" style="font-family:var(--font-h);font-size:18px;font-weight:400;">Beleza que transforma</div>
+      </div>
+      <div class="font-demo">
+        <div class="font-name">CORPO — INTER SANS-SERIF</div>
+        <div class="font-sample" style="font-size:12px;color:#ccc;">Agendamento online · Profissionais especializadas</div>
+      </div>
+      <div style="font-size:10px;color:var(--gray);margin-top:8px;line-height:1.6;">Elegante, atemporal, premium — reflete a experiência da Beleza Rara.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 — SITE -->
+  <div class="slide" id="s5">
+    <div class="gold-line"></div>
+    <div class="badge">MÓDULO 1</div>
+    <h2>Site Profissional</h2>
+    <div class="divider"></div>
+    <div class="s5-layout">
+      <div class="site-preview">
+        <div class="site-topbar">
+          <div class="dots-chrome"><div class="dot-c" style="background:#ff5f57;"></div><div class="dot-c" style="background:#febc2e;"></div><div class="dot-c" style="background:#28c840;"></div></div>
+          <div class="url-bar">belezarara.com.br</div>
+        </div>
+        <div style="background:#1a1a1a;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #333;">
+          <div style="display:flex;align-items:center;gap:6px;"><div style="width:18px;height:18px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:9px;font-family:var(--font-h);font-weight:700;color:var(--dark);">R</div><span style="font-size:7px;color:var(--gold-light);font-family:var(--font-h);letter-spacing:.5px;white-space:nowrap;">BELEZA RARA</span></div>
+          <div style="display:flex;gap:10px;"><span style="font-size:8px;color:#666;">Serviços</span><span style="font-size:8px;color:#666;">Equipe</span><span style="font-size:8px;color:#666;">Contato</span><span style="font-size:8px;background:var(--gold);color:var(--dark);padding:2px 7px;border-radius:2px;font-weight:700;">Agendar</span></div>
+        </div>
+        <div class="site-hero-mini">
+          <div style="font-size:8px;border:1px solid var(--gold);color:var(--gold-light);padding:2px 8px;border-radius:2px;display:inline-block;margin-bottom:6px;letter-spacing:1px;">SALÃO PREMIUM</div>
+          <h3>Beleza que transforma</h3>
+          <p>Agende online em menos de 2 minutos</p>
+          <button class="mini-btn">Agendar Agora</button>
+        </div>
+        <div class="site-services-mini">
+          <p>SERVIÇOS</p>
+          <div class="mini-cards">
+            <div class="mini-card">✂️ Corte<div class="mini-price">R$ 80</div></div>
+            <div class="mini-card">🎨 Coloração<div class="mini-price">R$ 180</div></div>
+            <div class="mini-card">💆 Hidratação<div class="mini-price">R$ 120</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="site-features">
+        <div class="feat-item"><div class="feat-check">✓</div>Design mobile-first responsivo</div>
+        <div class="feat-item"><div class="feat-check">✓</div>Home, Serviços, Equipe, Contato</div>
+        <div class="feat-item"><div class="feat-check">✓</div>Galeria antes/depois</div>
+        <div class="feat-item"><div class="feat-check">✓</div>Feed do Instagram integrado</div>
+        <div class="feat-item"><div class="feat-check">✓</div>Google Maps embutido</div>
+        <div class="feat-item"><div class="feat-check">✓</div>Carregamento &lt; 2s</div>
+        <div class="feat-item"><div class="feat-check">✓</div>Depoimentos de clientes</div>
+        <div class="feat-item"><div class="feat-check">✓</div>CTA de agendamento em toda página</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 — AGENDAMENTO -->
+  <div class="slide" id="s6">
+    <div class="left">
+      <div class="badge">MÓDULO 2</div>
+      <h2>Agendamento Online</h2>
+      <div class="divider"></div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="flow-num">1</div><div class="flow-text"><div class="flow-title">Escolhe o serviço</div><div class="flow-sub">Com preço e duração visíveis</div></div></div>
+        <div class="flow-connector"></div>
+        <div class="flow-step"><div class="flow-num">2</div><div class="flow-text"><div class="flow-title">Escolhe a profissional</div><div class="flow-sub">Com avaliação e especialidade</div></div></div>
+        <div class="flow-connector"></div>
+        <div class="flow-step"><div class="flow-num">3</div><div class="flow-text"><div class="flow-title">Escolhe data e horário</div><div class="flow-sub">Disponibilidade em tempo real</div></div></div>
+        <div class="flow-connector"></div>
+        <div class="flow-step"><div class="flow-num">4</div><div class="flow-text"><div class="flow-title">Confirmação automática</div><div class="flow-sub">WhatsApp + e-mail + lembrete 24h</div></div></div>
+      </div>
+      <div style="margin-top:18px;background:#1a2e1a;border:1px solid #2a5a2a;border-radius:8px;padding:12px;font-size:11px;color:#4caf50;">
+        📉 Reduz no-show em até <strong style="color:#81c784;">70%</strong> com lembretes automáticos
+      </div>
+    </div>
+    <div class="right">
+      <div class="booking-mini">
+        <div style="font-size:8px;color:var(--gray);margin-bottom:6px;">PASSO 3 DE 4</div>
+        <div class="bm-step-dots">
+          <div class="bm-dot" style="background:var(--gold);"></div>
+          <div class="bm-dot" style="background:var(--gold);"></div>
+          <div class="bm-dot" style="background:var(--gold);"></div>
+          <div class="bm-dot" style="background:#333;"></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--white);margin-bottom:8px;">Escolha o horário</div>
+        <div class="bm-service">
+          <div class="bm-service-name">🎨 Coloração · Kelly</div>
+          <div class="bm-service-price">R$ 180 · 2h</div>
+        </div>
+        <div style="font-size:9px;color:var(--gray);margin:8px 0 4px;">Junho 2026</div>
+        <div class="bm-slot-row" style="margin-bottom:8px;">
+          <div class="bm-slot">09:00</div><div class="bm-slot">09:30</div><div class="bm-slot sel">14:00</div><div class="bm-slot">16:00</div>
+        </div>
+        <div class="bm-notif">✅ Confirmação no WhatsApp em segundos</div>
+        <div style="margin-top:6px;background:var(--gold);border-radius:4px;padding:6px;text-align:center;font-size:9px;font-weight:700;color:var(--dark);">Confirmar Agendamento</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7 — DASHBOARD -->
+  <div class="slide" id="s7">
+    <div class="gold-line"></div>
+    <div class="badge">MÓDULO 3</div>
+    <h2>Dashboard de Gestão</h2>
+    <div class="divider"></div>
+    <div class="dash-mini">
+      <div class="dash-mini-top">
+        <div class="dash-mini-sidebar">
+          <div class="dash-mini-logo"><p>Beleza Rara</p></div>
+          <div class="dash-mini-nav">
+            <button class="a">📊 Dashboard</button>
+            <button>📅 Agenda</button>
+            <button>👥 Clientes</button>
+            <button>✂️ Serviços</button>
+            <button>📋 Relatórios</button>
+          </div>
+        </div>
+        <div class="dash-mini-main">
+          <div class="dm-metrics">
+            <div class="dm-metric"><div class="dm-label">RECEITA HOJE</div><div class="dm-val">R$ 1.240</div><div class="dm-delta">↑ 18%</div></div>
+            <div class="dm-metric"><div class="dm-label">ATENDIMENTOS</div><div class="dm-val">14</div><div class="dm-delta">↑ 3 a mais</div></div>
+            <div class="dm-metric"><div class="dm-label">OCUPAÇÃO</div><div class="dm-val">87%</div><div class="dm-delta">↑ 12%</div></div>
+            <div class="dm-metric"><div class="dm-label">NO-SHOWS</div><div class="dm-val">1</div><div class="dm-delta" style="color:#ef5350;">Meta: &lt;2</div></div>
+          </div>
+          <div class="dm-grid">
+            <div class="dm-card">
+              <div class="dm-card-title">Agenda de Hoje</div>
+              <div class="dm-agenda-item"><div class="dm-time">09:00</div><div class="dm-dot" style="background:#4caf50;"></div><div class="dm-name">Ana Paula · Coloração</div></div>
+              <div class="dm-agenda-item"><div class="dm-time">10:30</div><div class="dm-dot" style="background:#4caf50;"></div><div class="dm-name">Fernanda · Corte</div></div>
+              <div class="dm-agenda-item"><div class="dm-time">14:00</div><div class="dm-dot" style="background:#ff9800;"></div><div class="dm-name">Mariana · Hidratação</div></div>
+              <div class="dm-agenda-item"><div class="dm-time">15:30</div><div class="dm-dot" style="background:#ff9800;"></div><div class="dm-name">Bianca · Progressiva</div></div>
+            </div>
+            <div class="dm-card">
+              <div class="dm-card-title">Receita da Semana</div>
+              <div class="dm-bars">
+                <div class="dm-bar" style="height:35%;"></div>
+                <div class="dm-bar" style="height:50%;"></div>
+                <div class="dm-bar" style="height:42%;"></div>
+                <div class="dm-bar" style="height:65%;"></div>
+                <div class="dm-bar" style="height:58%;background:var(--gold-dark);"></div>
+              </div>
+              <div style="display:flex;justify-content:space-around;margin-top:4px;">
+                <span style="font-size:7px;color:#666;">Seg</span><span style="font-size:7px;color:#666;">Ter</span><span style="font-size:7px;color:#666;">Qua</span><span style="font-size:7px;color:#666;">Qui</span><span style="font-size:7px;color:#666;">Sex</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 — SEO + ANALYTICS -->
+  <div class="slide" id="s8">
+    <div class="gold-line"></div>
+    <div class="badge">MÓDULOS 4 & 5</div>
+    <h2>SEO & Analytics</h2>
+    <div class="divider"></div>
+    <div class="sa-grid">
+      <div class="sa-card">
+        <div class="sa-card-title">LIGHTHOUSE SCORE</div>
+        <div class="score-big">96</div>
+        <div class="score-label">Performance mobile</div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;font-size:10px;"><span style="color:#888;">SEO</span><span style="color:#4caf50;font-weight:700;">98</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;"><span style="color:#888;">Acessib.</span><span style="color:#4caf50;font-weight:700;">94</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;"><span style="color:#888;">LCP</span><span style="color:#4caf50;font-weight:700;">1.8s ✓</span></div>
+        </div>
+      </div>
+      <div class="sa-card">
+        <div class="sa-card-title">RANKING GOOGLE</div>
+        <div class="kw-item"><span>salão Jaraguá SP</span><div class="kw-pos green-pos">1</div></div>
+        <div class="kw-item"><span>coloração Jaraguá SP</span><div class="kw-pos green-pos">2</div></div>
+        <div class="kw-item"><span>progressiva Jaraguá SP</span><div class="kw-pos green-pos">3</div></div>
+        <div class="kw-item"><span>barbeiro Jaraguá</span><div class="kw-pos orange-pos">5</div></div>
+        <div class="kw-item"><span>agendamento online</span><div class="kw-pos green-pos">2</div></div>
+      </div>
+      <div class="sa-card">
+        <div class="sa-card-title">ANALYTICS 30 DIAS</div>
+        <div class="metric-mini"><span>Sessões</span><span>4.281</span></div>
+        <div class="metric-mini"><span>Agendamentos</span><span>187</span></div>
+        <div class="metric-mini"><span>Conversão</span><span>4.4%</span></div>
+        <div class="metric-mini"><span>Ticket médio</span><span>R$ 148</span></div>
+        <div class="metric-mini"><span>Mobile</span><span>78%</span></div>
+        <div style="margin-top:8px;font-size:9px;color:#ff9800;">🔥 Pico de agendamentos às 21h</div>
+      </div>
+      <div class="sa-card">
+        <div class="sa-card-title">FUNIL DE CONVERSÃO</div>
+        <div class="funnel-mini">
+          <div class="fm-row"><div class="fm-label">Visitaram</div><div class="fm-bar" style="width:80px;"></div><div class="fm-pct">100%</div></div>
+          <div class="fm-row"><div class="fm-label">Viram serv.</div><div class="fm-bar" style="width:60px;"></div><div class="fm-pct">74%</div></div>
+          <div class="fm-row"><div class="fm-label">Agendaram</div><div class="fm-bar" style="width:25px;"></div><div class="fm-pct">28%</div></div>
+          <div class="fm-row"><div class="fm-label">Confirmaram</div><div class="fm-bar" style="width:14px;background:#2e7d32;"></div><div class="fm-pct" style="color:#4caf50;">4.4%</div></div>
+        </div>
+        <div style="margin-top:10px;font-size:9px;color:#888;">Origem: 68% Google · 18% Instagram</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9 — CRONOGRAMA -->
+  <div class="slide" id="s9">
+    <div class="gold-line"></div>
+    <div class="badge">EXECUÇÃO</div>
+    <h2>Cronograma — 10 semanas</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-label">Semana 1</div>
+        <div class="tl-dot" style="background:var(--gold);"></div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:var(--gold);width:60px;">Setup</div>
+          <div class="tl-weeks" style="color:var(--gold);">Infraestrutura + design system</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">Semanas 2–3</div>
+        <div class="tl-dot" style="background:#3b82f6;"></div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:#3b82f6;width:110px;">Site + SEO</div>
+          <div class="tl-weeks" style="color:#3b82f6;">Site live, indexação iniciada</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">Semanas 4–6</div>
+        <div class="tl-dot" style="background:#8b5cf6;"></div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:#8b5cf6;width:160px;">Agendamento Online</div>
+          <div class="tl-weeks" style="color:#8b5cf6;">Motor + confirmações automáticas</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">Semanas 7–8</div>
+        <div class="tl-dot" style="background:#10b981;"></div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:#10b981;width:110px;">Dashboard</div>
+          <div class="tl-weeks" style="color:#10b981;">Painel admin + relatórios</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">Semana 9</div>
+        <div class="tl-dot" style="background:#f59e0b;"></div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:#f59e0b;width:60px;">Analytics</div>
+          <div class="tl-weeks" style="color:#f59e0b;">GA4 + funil + relatório automático</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">Semana 10</div>
+        <div class="tl-dot" style="background:#ef4444;"></div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:#ef4444;width:60px;">🚀 Launch</div>
+          <div class="tl-weeks" style="color:#ef4444;">Testes · UAT · Go Live</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:18px;background:#1a1505;border:1px solid rgba(201,162,39,.3);border-radius:8px;padding:12px 16px;font-size:11px;color:var(--gold-light);">
+      ⚡ O site já vai ao ar na semana 3 — a Beleza Rara começa a aparecer no Google enquanto o restante é desenvolvido
+    </div>
+  </div>
+
+  <!-- SLIDE 10 — INVESTIMENTO -->
+  <div class="slide" id="s10">
+    <div class="gold-line"></div>
+    <div class="badge">INVESTIMENTO</div>
+    <h2>Valores e Retorno Esperado</h2>
+    <div class="divider"></div>
+    <div class="inv-grid">
+      <div class="inv-card">
+        <div class="inv-title">DESENVOLVIMENTO (ÚNICO)</div>
+        <div class="inv-row"><span>Site profissional + SEO</span><span>R$ X.XXX</span></div>
+        <div class="inv-row"><span>Motor de agendamento</span><span>R$ X.XXX</span></div>
+        <div class="inv-row"><span>Dashboard admin</span><span>R$ X.XXX</span></div>
+        <div class="inv-row"><span>Analytics + configuração</span><span>R$ X.XXX</span></div>
+        <div class="inv-total"><span>Total desenvolvimento</span><span>A definir</span></div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-title">INFRAESTRUTURA (MENSAL)</div>
+        <div class="inv-row"><span>Hospedagem + servidor</span><span>~R$ 180</span></div>
+        <div class="inv-row"><span>WhatsApp API</span><span>~R$ 150</span></div>
+        <div class="inv-row"><span>E-mail transacional</span><span>Grátis</span></div>
+        <div class="inv-row"><span>Monitoramento</span><span>Grátis</span></div>
+        <div class="inv-total"><span>Total mensal</span><span>~R$ 380/mês</span></div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-title">📈 RETORNO ESPERADO EM 90 DIAS</div>
+        <div class="roi-grid">
+          <div class="roi-item"><div class="roi-val">+40%</div><div class="roi-desc">Agendamentos via canal digital</div></div>
+          <div class="roi-item"><div class="roi-val">-70%</div><div class="roi-desc">Redução de no-shows</div></div>
+          <div class="roi-item"><div class="roi-val">Top 3</div><div class="roi-desc">Google para buscas locais</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11 — CTA FINAL -->
+  <div class="slide" id="s11">
+    <div class="bg-grad"></div>
+    <div class="circle-deco" style="width:280px;height:280px;top:-60px;right:-60px;"></div>
+    <div class="circle-deco" style="width:180px;height:180px;bottom:-50px;left:-50px;"></div>
+    <div class="logo-big">R</div>
+    <div class="badge">PRÓXIMOS PASSOS</div>
+    <h1>Prontos para começar?</h1>
+    <p>Com o protótipo aprovado, iniciamos imediatamente. O site já estará no ar em 3 semanas.</p>
+    <div class="next-steps">
+      <div class="ns-item"><div class="ns-num">1</div>Aprovação da proposta</div>
+      <div class="ns-item"><div class="ns-num">2</div>Kickoff + coleta de conteúdo</div>
+      <div class="ns-item"><div class="ns-num">3</div>Desenvolvimento começa</div>
+      <div class="ns-item"><div class="ns-num">4</div>Site live em 3 semanas</div>
+    </div>
+    <div style="margin-top:28px;position:relative;z-index:1;font-size:11px;color:var(--gray);">
+      "Da primeira visita à fidelização — tudo integrado"
+    </div>
+  </div>
+
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="nav-row">
+    <button class="nav-btn" id="btnPrev" onclick="changeSlide(-1)" disabled>← Anterior</button>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+      <div class="dot-row" id="dots"></div>
+      <div class="slide-counter" id="counter">1 / 11</div>
+    </div>
+    <button class="nav-btn" id="btnNext" onclick="changeSlide(1)">Próximo →</button>
+  </div>
+</div>
+
+<script>
+var current = 0;
+var slides = document.querySelectorAll('.slide');
+var total = slides.length;
+var dotsContainer = document.getElementById('dots');
+
+for(var i=0;i<total;i++){
+  var d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.setAttribute('data-i',i);
+  d.onclick=function(){goTo(+this.getAttribute('data-i'));};
+  dotsContainer.appendChild(d);
+}
+
+function goTo(n){
+  if(n < 0 || n >= total) return;
+  slides[current].classList.remove('active');
+  dotsContainer.querySelectorAll('.dot')[current].classList.remove('active');
+  current=n;
+  slides[current].classList.add('active');
+  dotsContainer.querySelectorAll('.dot')[current].classList.add('active');
+  document.getElementById('counter').textContent=(current+1)+' / '+total;
+  document.getElementById('progress').style.width=((current+1)/total*100)+'%';
+  document.getElementById('btnPrev').disabled=current===0;
+  document.getElementById('btnNext').disabled=current===total-1;
+}
+
+function changeSlide(dir){
+  var n=current+dir;
+  if(n>=0&&n<total) goTo(n);
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') changeSlide(-1);
+});
+
+// sync UI on load (counter/progress/buttons)
+goTo(0);
+</script>
+</body>
+</html>

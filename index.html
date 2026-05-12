@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beleza Rara Profissional Hair</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A227;--gold-light:#F5D580;--gold-dark:#8B6914;
+  --dark:#1A1A1A;--dark-surf:#242424;--dark-border:#3a3a3a;
+  --white:#FFFFFF;--gray-100:#F5F5F0;--gray-500:#888888;
+  --font-h:'Georgia',serif;--font-b:'Inter',system-ui,sans-serif;
+}
+body{font-family:var(--font-b);background:var(--gray-100);color:var(--dark);}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;background:var(--dark);padding:0 28px;height:60px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--dark-border);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.logo-circle{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F5D580,#C9A227 50%,#8B6914);display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:17px;color:var(--dark);font-weight:700;border:1.5px solid var(--gold-light);flex-shrink:0;}
+.nav-brand{color:var(--gold-light);font-family:var(--font-h);font-size:13px;letter-spacing:1px;line-height:1.2;}
+.nav-brand small{display:block;font-size:9px;letter-spacing:1.5px;color:var(--gray-500);}
+.nav-links{display:flex;gap:20px;}
+.nav-links button{background:none;border:none;color:var(--gray-500);font-size:12px;cursor:pointer;transition:color .2s;font-family:var(--font-b);}
+.nav-links button:hover{color:var(--gold-light);}
+.nav-cta{background:var(--gold);color:var(--dark);border:none;padding:8px 16px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.nav-cta:hover{background:var(--gold-light);}
+
+/* TABS */
+.tab-bar{display:flex;background:var(--dark-surf);border-bottom:1px solid var(--dark-border);padding:0 28px;gap:2px;overflow-x:auto;}
+.tab-btn{background:none;border:none;color:var(--gray-500);padding:10px 14px;font-size:12px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;font-family:var(--font-b);white-space:nowrap;}
+.tab-btn.active{color:var(--gold-light);border-bottom-color:var(--gold);}
+.tab-btn:hover{color:var(--white);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* HERO */
+.hero{background:var(--dark);color:var(--white);padding:64px 32px;text-align:center;border-bottom:1px solid var(--dark-border);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(201,162,39,.08),transparent 70%);}
+.hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold-light);font-size:9px;letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-bottom:18px;position:relative;}
+.hero h1{font-family:var(--font-h);font-size:36px;font-weight:400;line-height:1.2;margin-bottom:12px;position:relative;}
+.hero h1 span{color:var(--gold-light);}
+.hero p{color:var(--gray-500);font-size:14px;max-width:480px;margin:0 auto 28px;line-height:1.7;position:relative;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;}
+.btn-gold{background:var(--gold);color:var(--dark);border:none;padding:12px 28px;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s;}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-outline{background:none;border:1px solid var(--dark-border);color:var(--white);padding:12px 28px;border-radius:4px;font-size:13px;cursor:pointer;transition:border-color .2s;}
+.btn-outline:hover{border-color:var(--gold);}
+
+/* SECTIONS */
+.section{padding:48px 32px;}
+.section-alt{background:var(--white);border-top:1px solid #e5e5e0;border-bottom:1px solid #e5e5e0;}
+.section-title{font-family:var(--font-h);font-size:24px;font-weight:400;margin-bottom:6px;}
+.section-sub{color:var(--gray-500);font-size:13px;margin-bottom:8px;}
+.divider{width:40px;height:2px;background:var(--gold);margin:8px 0 28px;}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.cat-tab{background:var(--white);border:1px solid #e5e5e0;border-radius:20px;padding:6px 16px;font-size:12px;cursor:pointer;transition:all .2s;font-family:var(--font-b);}
+.cat-tab.active,.cat-tab:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:600;}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:700px){.services-grid{grid-template-columns:1fr 1fr;}}
+.service-card{background:var(--white);border:1px solid #e5e5e0;border-radius:10px;padding:20px;transition:box-shadow .2s,border-color .2s;cursor:pointer;}
+.service-card:hover{border-color:var(--gold);box-shadow:0 4px 20px rgba(201,162,39,.12);}
+.service-cat-badge{font-size:9px;letter-spacing:1px;color:var(--gold-dark);background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.2);padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:10px;}
+.service-icon{font-size:24px;margin-bottom:10px;}
+.service-name{font-size:14px;font-weight:600;margin-bottom:4px;}
+.service-desc{font-size:12px;color:var(--gray-500);margin-bottom:12px;line-height:1.5;}
+.service-meta{display:flex;justify-content:space-between;align-items:center;}
+.service-price{color:var(--gold-dark);font-weight:700;font-size:13px;}
+.service-time{font-size:10px;color:var(--gray-500);background:var(--gray-100);padding:2px 8px;border-radius:20px;}
+
+/* TEAM */
+.team-section{margin-bottom:32px;}
+.team-section-title{font-size:13px;font-weight:600;color:var(--gray-500);letter-spacing:1px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #e5e5e0;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:700px){.team-grid{grid-template-columns:1fr 1fr;}}
+.team-card{background:var(--white);border:1px solid #e5e5e0;border-radius:10px;padding:18px;text-align:center;}
+.team-avatar{width:60px;height:60px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--gold);}
+.team-name{font-size:14px;font-weight:600;margin-bottom:3px;}
+.team-role{font-size:11px;color:var(--gold-dark);margin-bottom:8px;font-weight:500;}
+.team-tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;}
+.tag{font-size:10px;background:var(--gray-100);color:var(--gray-500);padding:2px 8px;border-radius:20px;}
+
+/* TESTIMONIALS */
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:700px){.testimonials{grid-template-columns:1fr;}}
+.test-card{background:var(--white);border:1px solid #e5e5e0;border-radius:10px;padding:20px;}
+.stars{color:var(--gold);font-size:13px;margin-bottom:8px;}
+.test-text{font-size:13px;color:#444;line-height:1.7;margin-bottom:12px;font-style:italic;}
+.test-author{font-size:12px;font-weight:600;color:var(--gray-500);}
+
+/* FOOTER */
+.footer{background:var(--dark);border-top:1px solid var(--dark-border);padding:36px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-brand{display:flex;align-items:center;gap:10px;}
+.footer-brand span{color:var(--gold-light);font-family:var(--font-h);font-size:13px;letter-spacing:1px;}
+.footer-info{color:var(--gray-500);font-size:12px;text-align:right;line-height:1.8;}
+
+/* BOOKING */
+.booking-wrap{max-width:700px;margin:0 auto;padding:36px 24px;}
+.booking-steps{display:flex;align-items:center;margin-bottom:32px;}
+.step-item{display:flex;align-items:center;gap:7px;}
+.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;transition:all .3s;}
+.step-num.done{background:var(--gold);color:var(--dark);}
+.step-num.active{background:var(--dark);color:var(--gold);border:2px solid var(--gold);}
+.step-num.pending{background:#e5e5e0;color:var(--gray-500);}
+.step-label{font-size:10px;color:var(--gray-500);}
+.step-label.active{color:var(--dark);font-weight:600;}
+.step-line{flex:1;height:1px;background:#e5e5e0;margin:0 6px;}
+.step-line.done{background:var(--gold);}
+.booking-card{background:var(--white);border:1px solid #e5e5e0;border-radius:12px;padding:28px;margin-bottom:14px;}
+.booking-title{font-family:var(--font-h);font-size:20px;font-weight:400;margin-bottom:5px;}
+.booking-sub{font-size:13px;color:var(--gray-500);margin-bottom:22px;}
+
+/* Service search */
+.search-box{width:100%;border:1.5px solid #e5e5e0;border-radius:8px;padding:10px 14px;font-size:13px;font-family:var(--font-b);outline:none;margin-bottom:14px;transition:border-color .2s;}
+.search-box:focus{border-color:var(--gold);}
+.bk-cat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.bk-cat-tab{background:var(--gray-100);border:1px solid #e5e5e0;border-radius:20px;padding:5px 12px;font-size:11px;cursor:pointer;transition:all .2s;font-family:var(--font-b);}
+.bk-cat-tab.active{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:600;}
+.service-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:320px;overflow-y:auto;padding-right:4px;}
+.service-opts::-webkit-scrollbar{width:4px;}
+.service-opts::-webkit-scrollbar-track{background:#f0f0f0;border-radius:2px;}
+.service-opts::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+.opt-btn{background:var(--white);border:1.5px solid #e5e5e0;border-radius:8px;padding:14px;cursor:pointer;text-align:left;transition:all .2s;}
+.opt-btn:hover,.opt-btn.selected{border-color:var(--gold);background:#FFFDF0;}
+.opt-name{font-size:13px;font-weight:600;margin-bottom:2px;}
+.opt-meta{font-size:11px;color:var(--gray-500);}
+.opt-price{font-size:12px;color:var(--gold-dark);font-weight:700;margin-top:6px;}
+
+/* Prof grid */
+.prof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.prof-opt{border:1.5px solid #e5e5e0;border-radius:8px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;background:var(--white);}
+.prof-opt:hover,.prof-opt.selected{border-color:var(--gold);background:#FFFDF0;}
+.prof-av{width:44px;height:44px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #e5e5e0;}
+.prof-opt.selected .prof-av{border-color:var(--gold);}
+.prof-nm{font-size:12px;font-weight:600;}
+.prof-sp{font-size:10px;color:var(--gray-500);}
+.prof-section-label{font-size:10px;font-weight:600;color:var(--gray-500);letter-spacing:1px;margin:14px 0 8px;grid-column:1/-1;}
+
+/* Calendar */
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:20px;}
+.cal-day-header{text-align:center;font-size:10px;color:var(--gray-500);padding:4px;}
+.cal-day{text-align:center;padding:7px 4px;border-radius:6px;font-size:12px;cursor:pointer;transition:all .2s;border:1px solid transparent;}
+.cal-day:hover:not(.disabled):not(.empty){border-color:var(--gold);background:#FFFDF0;}
+.cal-day.selected{background:var(--gold);color:var(--dark);font-weight:700;border-color:var(--gold);}
+.cal-day.today{color:var(--gold-dark);font-weight:700;}
+.cal-day.disabled,.cal-day.empty{color:#ccc;cursor:default;}
+.time-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;}
+.time-slot{border:1.5px solid #e5e5e0;border-radius:6px;padding:8px 4px;text-align:center;font-size:12px;cursor:pointer;transition:all .2s;background:var(--white);}
+.time-slot:hover:not(.unavailable){border-color:var(--gold);background:#FFFDF0;}
+.time-slot.selected{background:var(--gold);color:var(--dark);font-weight:700;border-color:var(--gold);}
+.time-slot.unavailable{background:#f0f0f0;color:#ccc;cursor:default;text-decoration:line-through;}
+
+/* Form */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group label{font-size:12px;font-weight:600;color:var(--dark);}
+.form-group input,.form-group select,.form-group textarea{border:1.5px solid #e5e5e0;border-radius:6px;padding:9px 12px;font-size:13px;outline:none;transition:border-color .2s;font-family:var(--font-b);background:var(--white);color:var(--dark);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+.booking-summary{background:var(--dark);border-radius:10px;padding:20px;color:var(--white);margin-top:16px;}
+.summary-title{font-size:10px;letter-spacing:1.5px;color:var(--gold-light);margin-bottom:14px;}
+.summary-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;}
+.summary-row span:first-child{color:var(--gray-500);}
+.summary-total{border-top:1px solid var(--dark-border);margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;font-weight:600;font-size:15px;}
+.summary-total span:last-child{color:var(--gold-light);}
+.booking-nav{display:flex;justify-content:space-between;margin-top:18px;}
+.btn-back{background:none;border:1px solid #e5e5e0;color:var(--gray-500);padding:10px 20px;border-radius:6px;cursor:pointer;font-size:13px;font-family:var(--font-b);}
+.btn-next{background:var(--gold);color:var(--dark);border:none;padding:10px 26px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s;font-family:var(--font-b);}
+.btn-next:hover{background:var(--gold-light);}
+.confirm-wrap{text-align:center;padding:44px 20px;}
+.confirm-icon{width:68px;height:68px;background:#e8f5e9;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:30px;}
+.confirm-code{font-size:30px;font-family:var(--font-h);font-weight:400;color:var(--gold-dark);letter-spacing:3px;margin:8px 0;}
+
+/* DASHBOARD */
+.dash-wrap{display:flex;min-height:580px;}
+.dash-sidebar{width:200px;background:var(--dark);flex-shrink:0;padding:16px 0;}
+.dash-logo{padding:8px 18px 18px;border-bottom:1px solid var(--dark-border);margin-bottom:12px;}
+.dash-logo p{color:var(--gold-light);font-family:var(--font-h);font-size:13px;letter-spacing:.5px;}
+.dash-logo span{color:var(--gray-500);font-size:9px;}
+.dash-nav button{display:flex;align-items:center;gap:9px;width:100%;padding:9px 18px;background:none;border:none;color:var(--gray-500);font-size:12px;cursor:pointer;text-align:left;transition:all .2s;font-family:var(--font-b);border-left:2px solid transparent;}
+.dash-nav button:hover{color:var(--white);background:rgba(255,255,255,.04);}
+.dash-nav button.active{color:var(--gold-light);background:rgba(201,162,39,.08);border-left-color:var(--gold);}
+.dash-main{flex:1;background:var(--gray-100);padding:24px;overflow:auto;}
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.dash-title{font-family:var(--font-h);font-size:20px;font-weight:400;}
+.dash-date{font-size:12px;color:var(--gray-500);}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:800px){.metrics{grid-template-columns:1fr 1fr;}}
+.metric-card{background:var(--white);border:1px solid #e5e5e0;border-radius:10px;padding:16px;}
+.metric-label{font-size:10px;color:var(--gray-500);margin-bottom:6px;letter-spacing:.5px;font-weight:600;}
+.metric-value{font-size:22px;font-weight:700;margin-bottom:4px;}
+.metric-delta{font-size:11px;color:#2e7d32;}
+.metric-delta.down{color:#c62828;}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:800px){.dash-grid{grid-template-columns:1fr;}}
+.dash-card{background:var(--white);border:1px solid #e5e5e0;border-radius:10px;padding:18px;}
+.dash-card-title{font-size:13px;font-weight:600;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+.dash-card-title span{font-size:11px;color:var(--gold-dark);cursor:pointer;font-weight:400;}
+.agenda-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;}
+.agenda-item:last-child{border-bottom:none;}
+.agenda-time{font-size:11px;color:var(--gray-500);min-width:44px;}
+.agenda-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.agenda-info{flex:1;}
+.agenda-name{font-size:13px;font-weight:600;}
+.agenda-serv{font-size:11px;color:var(--gray-500);}
+.agenda-status{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;}
+.status-conf{background:#e8f5e9;color:#2e7d32;}
+.status-pend{background:#fff3e0;color:#e65100;}
+.status-done{background:#f3e5f5;color:#6a1b9a;}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100px;padding-top:8px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar{width:100%;background:var(--gold);border-radius:3px 3px 0 0;opacity:.75;transition:opacity .2s;cursor:pointer;}
+.bar:hover{opacity:1;}
+.bar-label{font-size:10px;color:var(--gray-500);}
+.bar-val{font-size:10px;font-weight:600;color:var(--gold-dark);}
+.top-service{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0;}
+.top-service:last-child{border-bottom:none;}
+.ts-rank{font-size:12px;font-weight:700;color:var(--gray-500);min-width:18px;}
+.ts-bar-wrap{flex:1;}
+.ts-name{font-size:12px;font-weight:600;margin-bottom:3px;}
+.ts-bar-bg{height:4px;background:#f0f0f0;border-radius:2px;}
+.ts-bar-fill{height:4px;background:var(--gold);border-radius:2px;}
+.ts-val{font-size:12px;color:var(--gold-dark);font-weight:700;}
+
+/* SEO */
+.seo-wrap{padding:28px 32px;}
+.seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:700px){.seo-grid{grid-template-columns:1fr;}}
+.seo-card{background:var(--white);border:1px solid #e5e5e0;border-radius:10px;padding:18px;}
+.seo-card-title{font-size:13px;font-weight:600;margin-bottom:14px;}
+.lh-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.lh-metric{background:var(--gray-100);border-radius:6px;padding:10px;text-align:center;}
+.lh-metric .val{font-size:20px;font-weight:700;color:#2e7d32;}
+.lh-metric .lbl{font-size:10px;color:var(--gray-500);}
+.cwv-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid #f0f0f0;}
+.cwv-row:last-child{border:none;}
+.cwv-row span:last-child{color:#2e7d32;font-weight:600;}
+.keyword-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:12px;}
+.keyword-row:last-child{border:none;}
+.kw-pos{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
+.pos-top{background:#e8f5e9;color:#2e7d32;}
+.pos-mid{background:#fff3e0;color:#e65100;}
+.meta-preview{background:#f9f9f9;border:1px solid #e5e5e0;border-radius:6px;padding:12px;}
+.meta-url{color:#1a73e8;font-size:12px;margin-bottom:2px;}
+.meta-title{color:#1a0dab;font-size:14px;font-weight:500;margin-bottom:4px;}
+.meta-desc{color:#3c4043;font-size:12px;line-height:1.6;}
+.schema-block{background:#1e1e1e;border-radius:6px;padding:12px;font-size:10px;color:#a8c4e0;font-family:monospace;line-height:1.7;margin-top:12px;}
+.schema-key{color:#ce9178;}
+.schema-val{color:#98c379;}
+.checklist{display:flex;flex-direction:column;gap:7px;font-size:12px;}
+
+/* ANALYTICS */
+.an-wrap{padding:28px 32px;}
+.an-filters{display:flex;gap:8px;margin-bottom:20px;}
+.an-filter{background:var(--white);border:1px solid #e5e5e0;border-radius:6px;padding:6px 14px;font-size:12px;cursor:pointer;transition:all .2s;font-family:var(--font-b);}
+.an-filter.active{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:600;}
+.an-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:800px){.an-metrics{grid-template-columns:1fr 1fr;}}
+.an-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+@media(max-width:800px){.an-grid{grid-template-columns:1fr;}}
+.an-card{background:var(--white);border:1px solid #e5e5e0;border-radius:10px;padding:18px;}
+.an-chart{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:8px;}
+.an-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.an-bar{width:100%;border-radius:3px 3px 0 0;}
+.an-bar.visits{background:#3b82f6;opacity:.6;}
+.an-bar.bookings{background:var(--gold);opacity:.8;}
+.an-bar-lbl{font-size:10px;color:var(--gray-500);}
+.legend{display:flex;gap:14px;margin-bottom:8px;}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--gray-500);}
+.legend-dot{width:10px;height:10px;border-radius:2px;}
+.source-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:12px;}
+.source-row:last-child{border:none;}
+.source-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.source-bar{flex:1;height:5px;background:#f0f0f0;border-radius:3px;overflow:hidden;}
+.source-fill{height:100%;border-radius:3px;}
+.funnel-step{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0;}
+.funnel-step:last-child{border:none;}
+.funnel-bar-bg{flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden;}
+.funnel-bar-fill{height:100%;background:var(--gold);border-radius:4px;}
+.funnel-name{font-size:12px;min-width:90px;}
+.funnel-pct{font-size:12px;font-weight:700;color:var(--gold-dark);min-width:40px;text-align:right;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-logo">
+    <div class="logo-circle">R</div>
+    <div class="nav-brand">BELEZA RARA<small>PROFISSIONAL HAIR</small></div>
+  </div>
+  <div class="nav-links">
+    <button onclick="switchTab('home',document.querySelectorAll('.tab-btn')[0])">Início</button>
+    <button onclick="switchTab('home',document.querySelectorAll('.tab-btn')[0])">Serviços</button>
+    <button onclick="switchTab('home',document.querySelectorAll('.tab-btn')[0])">Equipe</button>
+    <button onclick="switchTab('home',document.querySelectorAll('.tab-btn')[0])">Contato</button>
+  </div>
+  <button class="nav-cta" onclick="switchTab('booking',document.querySelectorAll('.tab-btn')[1])">Agendar Agora</button>
+</div>
+
+<!-- TABS -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('home',this)">🌐 Site</button>
+  <button class="tab-btn" onclick="switchTab('booking',this)">📅 Agendamento</button>
+  <button class="tab-btn" onclick="switchTab('dashboard',this)">📊 Dashboard</button>
+  <button class="tab-btn" onclick="switchTab('seo',this)">🔍 SEO</button>
+  <button class="tab-btn" onclick="switchTab('analytics',this)">📈 Analytics</button>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="tab-panel active" id="tab-home">
+  <div class="hero">
+    <div class="hero-badge">BELEZA RARA PROFISSIONAL HAIR — JARAGUÁ · SP</div>
+    <h1>Beleza que transforma,<br><span>experiência que encanta</span></h1>
+    <p>Cabelo, estética, maquiagem e muito mais. Especialistas em Jaraguá, São Paulo. Agende online em menos de 2 minutos.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="switchTab('booking',document.querySelectorAll('.tab-btn')[1])">Agendar Horário</button>
+      <button class="btn-outline">Ver Nossos Serviços</button>
+    </div>
+  </div>
+
+  <!-- Serviços -->
+  <div class="section">
+    <div class="section-title">Nossos Serviços</div>
+    <div class="section-sub">Cabelo · Estética Facial · Maquiagem · Sobrancelha</div>
+    <div class="divider"></div>
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="filterServices('todos',this)">Todos</button>
+      <button class="cat-tab" onclick="filterServices('cabelo',this)">✂️ Cabelo</button>
+      <button class="cat-tab" onclick="filterServices('masculino',this)">💈 Masculino</button>
+      <button class="cat-tab" onclick="filterServices('estetica',this)">✨ Estética</button>
+      <button class="cat-tab" onclick="filterServices('maquiagem',this)">💄 Maquiagem</button>
+      <button class="cat-tab" onclick="filterServices('sobrancelha',this)">🪮 Sobrancelha</button>
+    </div>
+    <div class="services-grid" id="services-grid">
+      <!-- Cabelo -->
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">✂️</div><div class="service-name">Corte Feminino</div><div class="service-desc">Higienização e secagem. Técnicas modernas adaptadas ao seu estilo.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 1h</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">🎨</div><div class="service-name">Coloração / Tonalização</div><div class="service-desc">Tintura dos cabelos com produtos do salão.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 1h</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">💆</div><div class="service-name">Hidratação</div><div class="service-desc">Tratamento intensivo para fios ressecados e danificados.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 30min</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">🧴</div><div class="service-name">Escova Progressiva</div><div class="service-desc">Alisa até 100% do cabelo, sem ardência. Compatível com qualquer química.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 2h30</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">✨</div><div class="service-name">Balayage</div><div class="service-desc">Processo francês moderno que dá clareada natural na cor do cabelo.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 2h</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">🌀</div><div class="service-name">Baby Liss / Cachos</div><div class="service-desc">Cachos modernos feitos manualmente ou com babyliss. Técnica que está em alta.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 1h30</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">🌟</div><div class="service-name">Penteado</div><div class="service-desc">Para festas, casamentos e ocasiões especiais.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 2h</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">💫</div><div class="service-name">Mechas</div><div class="service-desc">Clareamento ou coloração de mechas largas com tons contrastantes.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 3h</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">🪢</div><div class="service-name">Trança Box Braid</div><div class="service-desc">Feita com lã ou kanecalon.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 6h</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">💎</div><div class="service-name">Alisamento Orgânico</div><div class="service-desc">Progressiva sem formol para alisar os fios com conforto.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 3h</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">🧬</div><div class="service-name">Botox Orgânico</div><div class="service-desc">Alisamento dos fios. Pode ser usado para soltar cachos também.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 2h30</span></div></div>
+      <div class="service-card" data-cat="cabelo"><div class="service-cat-badge">CABELO</div><div class="service-icon">🔗</div><div class="service-name">Mega Hair Fio a Fio</div><div class="service-desc">Mega hair feito com cabelo natural a base de lastex.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 4h</span></div></div>
+      <!-- Masculino -->
+      <div class="service-card" data-cat="masculino"><div class="service-cat-badge">MASCULINO</div><div class="service-icon">💈</div><div class="service-name">Corte Masculino</div><div class="service-desc">Higienização e secagem. Corte moderno e tradicional com acabamento profissional.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 1h</span></div></div>
+      <div class="service-card" data-cat="masculino"><div class="service-cat-badge">MASCULINO</div><div class="service-icon">⚡</div><div class="service-name">Corte a Máquina</div><div class="service-desc">Corte a máquina com acabamento preciso.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 1h</span></div></div>
+      <div class="service-card" data-cat="masculino"><div class="service-cat-badge">MASCULINO</div><div class="service-icon">✏️</div><div class="service-name">Desenho</div><div class="service-desc">Desenho no cabelo feito com navalha.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 40min</span></div></div>
+      <div class="service-card" data-cat="masculino"><div class="service-cat-badge">MASCULINO</div><div class="service-icon">🌊</div><div class="service-name">Corte Waves</div><div class="service-desc">Corte especial com ondas.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 1h</span></div></div>
+      <div class="service-card" data-cat="masculino"><div class="service-cat-badge">MASCULINO</div><div class="service-icon">🎯</div><div class="service-name">Pezinho</div><div class="service-desc">Contorno capilar com acabamento preciso.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 20min</span></div></div>
+      <div class="service-card" data-cat="masculino"><div class="service-cat-badge">MASCULINO</div><div class="service-icon">🧴</div><div class="service-name">Botox Masculino</div><div class="service-desc">Botox orgânico para alisar os fios masculinos.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 2h</span></div></div>
+      <!-- Estética -->
+      <div class="service-card" data-cat="estetica"><div class="service-cat-badge">ESTÉTICA</div><div class="service-icon">🌿</div><div class="service-name">Aplicação de Henna nos Fios</div><div class="service-desc">Aplicação de henna nos fios do cabelo.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 30min</span></div></div>
+      <div class="service-card" data-cat="estetica"><div class="service-cat-badge">ESTÉTICA</div><div class="service-icon">🪒</div><div class="service-name">Sobrancelha Masculina</div><div class="service-desc">Limpeza da sobrancelha com navalha para o público masculino.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 15min</span></div></div>
+      <!-- Maquiagem -->
+      <div class="service-card" data-cat="maquiagem"><div class="service-cat-badge">MAQUIAGEM</div><div class="service-icon">💄</div><div class="service-name">Maquiagem</div><div class="service-desc">Maquiagem profissional para qualquer ocasião.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 1h</span></div></div>
+      <!-- Sobrancelha -->
+      <div class="service-card" data-cat="sobrancelha"><div class="service-cat-badge">SOBRANCELHA</div><div class="service-icon">🪮</div><div class="service-name">Design de Sobrancelha</div><div class="service-desc">Design e modelagem profissional das sobrancelhas.</div><div class="service-meta"><span class="service-price">Sob consulta</span><span class="service-time">⏱ 30min</span></div></div>
+    </div>
+  </div>
+
+  <!-- Equipe -->
+  <div class="section section-alt">
+    <div class="section-title">Nossa Equipe</div>
+    <div class="section-sub">Profissionais especializados prontos para te atender</div>
+    <div class="divider"></div>
+    <div class="team-section">
+      <div class="team-section-title">💈 BARBEIROS</div>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-avatar" style="background:#E3F2FD;">👨</div><div class="team-name">Feijão</div><div class="team-role">Barbeiro</div><div class="team-tags"><span class="tag">Corte</span><span class="tag">Navalha</span><span class="tag">Degradê</span></div></div>
+        <div class="team-card"><div class="team-avatar" style="background:#E8F5E9;">👨‍🦱</div><div class="team-name">Fredy</div><div class="team-role">Barbeiro</div><div class="team-tags"><span class="tag">Corte</span><span class="tag">Desenho</span><span class="tag">Waves</span></div></div>
+        <div class="team-card"><div class="team-avatar" style="background:#FFF3E0;">🧔</div><div class="team-name">Pedrão</div><div class="team-role">Barbeiro</div><div class="team-tags"><span class="tag">Corte</span><span class="tag">Máquina</span><span class="tag">Pezinho</span></div></div>
+        <div class="team-card"><div class="team-avatar" style="background:#F3E5F5;">👦</div><div class="team-name">Yuri</div><div class="team-role">Barbeiro</div><div class="team-tags"><span class="tag">Corte</span><span class="tag">Degradê</span><span class="tag">Botox</span></div></div>
+      </div>
+    </div>
+    <div class="team-section">
+      <div class="team-section-title">✂️ CABELEIREIRAS</div>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-avatar" style="background:#FFF8E1;">👩</div><div class="team-name">Janaina</div><div class="team-role">Cabeleireira</div><div class="team-tags"><span class="tag">Corte</span><span class="tag">Coloração</span><span class="tag">Tranças</span></div></div>
+        <div class="team-card"><div class="team-avatar" style="background:#FCE4EC;">👩‍🦱</div><div class="team-name">Kelly</div><div class="team-role">Cabeleireira</div><div class="team-tags"><span class="tag">Balayage</span><span class="tag">Mechas</span><span class="tag">Progressiva</span></div></div>
+        <div class="team-card"><div class="team-avatar" style="background:#E8EAF6;">👩‍🦳</div><div class="team-name">Veronica</div><div class="team-role">Cabeleireira</div><div class="team-tags"><span class="tag">Botox</span><span class="tag">Hidratação</span><span class="tag">Cachos</span></div></div>
+        <div class="team-card"><div class="team-avatar" style="background:#E0F7FA;">👩‍🦰</div><div class="team-name">Andréia</div><div class="team-role">Cabeleireira</div><div class="team-tags"><span class="tag">Mega Hair</span><span class="tag">Penteado</span><span class="tag">Tranças</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Depoimentos -->
+  <div class="section">
+    <div class="section-title">O que dizem nossos clientes</div>
+    <div class="divider"></div>
+    <div class="testimonials">
+      <div class="test-card"><div class="stars">★★★★★</div><div class="test-text">"Fiz balayage com a Kelly e ficou incrível! Resultado natural, saí completamente transformada."</div><div class="test-author">Fernanda R. · Cliente há 2 anos</div></div>
+      <div class="test-card"><div class="stars">★★★★★</div><div class="test-text">"Agendei pelo site às 22h, foi super fácil. Recebi confirmação no WhatsApp na hora. Nota 10!"</div><div class="test-author">Ana S. · Nova cliente</div></div>
+      <div class="test-card"><div class="stars">★★★★★</div><div class="test-text">"O Feijão é o melhor barbeiro da região. Corte perfeito e atendimento excepcional sempre."</div><div class="test-author">Carlos M. · Cliente há 1 ano</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">
+      <div class="logo-circle">R</div>
+      <span>BELEZA RARA</span>
+    </div>
+    <div class="footer-info">
+      📍 Estr. das Taipas, 528 - Jaraguá, São Paulo - SP, 02991-000<br>
+      Seg–Sex 9h–19h · Sáb 9h–17h
+    </div>
+  </div>
+</div>
+
+<!-- ══ BOOKING ══ -->
+<div class="tab-panel" id="tab-booking">
+  <div class="booking-wrap">
+    <div class="booking-steps">
+      <div class="step-item"><div class="step-num active" id="sn1">1</div><div class="step-label active" id="sl1">Serviço</div></div>
+      <div class="step-line" id="sl-a"></div>
+      <div class="step-item"><div class="step-num pending" id="sn2">2</div><div class="step-label" id="sl2">Profissional</div></div>
+      <div class="step-line" id="sl-b"></div>
+      <div class="step-item"><div class="step-num pending" id="sn3">3</div><div class="step-label" id="sl3">Horário</div></div>
+      <div class="step-line" id="sl-c"></div>
+      <div class="step-item"><div class="step-num pending" id="sn4">4</div><div class="step-label" id="sl4">Dados</div></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="bstep1">
+      <div class="booking-card">
+        <div class="booking-title">Qual serviço deseja?</div>
+        <div class="booking-sub">Pesquise ou filtre por categoria</div>
+        <input class="search-box" type="text" placeholder="🔍  Buscar serviço... ex: corte, trança, botox" oninput="filterBkServices(this.value)">
+        <div class="bk-cat-tabs">
+          <button class="bk-cat-tab active" onclick="filterBkCat('todos',this)">Todos</button>
+          <button class="bk-cat-tab" onclick="filterBkCat('cabelo',this)">✂️ Cabelo</button>
+          <button class="bk-cat-tab" onclick="filterBkCat('masculino',this)">💈 Masculino</button>
+          <button class="bk-cat-tab" onclick="filterBkCat('estetica',this)">✨ Estética</button>
+          <button class="bk-cat-tab" onclick="filterBkCat('maquiagem',this)">💄 Maquiagem</button>
+          <button class="bk-cat-tab" onclick="filterBkCat('sobrancelha',this)">🪮 Sobrancelha</button>
+        </div>
+        <div class="service-opts" id="bk-service-opts"></div>
+      </div>
+      <div class="booking-nav"><span></span><button class="btn-next" onclick="goStep(2)">Próximo →</button></div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="bstep2" style="display:none">
+      <div class="booking-card">
+        <div class="booking-title">Escolha o profissional</div>
+        <div class="booking-sub">Selecione quem vai te atender</div>
+        <div class="prof-grid" id="prof-grid"></div>
+      </div>
+      <div class="booking-nav"><button class="btn-back" onclick="goStep(1)">← Voltar</button><button class="btn-next" onclick="goStep(3)">Próximo →</button></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="bstep3" style="display:none">
+      <div class="booking-card">
+        <div class="booking-title">Escolha data e horário</div>
+        <div class="booking-sub">Junho 2026 · Horários riscados = ocupados</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;">Junho 2026</div>
+        <div class="calendar-grid">
+          <div class="cal-day-header">Dom</div><div class="cal-day-header">Seg</div><div class="cal-day-header">Ter</div><div class="cal-day-header">Qua</div><div class="cal-day-header">Qui</div><div class="cal-day-header">Sex</div><div class="cal-day-header">Sáb</div>
+          <div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day" onclick="selDay(this,'3')">3</div><div class="cal-day" onclick="selDay(this,'4')">4</div><div class="cal-day" onclick="selDay(this,'5')">5</div><div class="cal-day" onclick="selDay(this,'6')">6</div><div class="cal-day" onclick="selDay(this,'7')">7</div>
+          <div class="cal-day disabled">8</div><div class="cal-day" onclick="selDay(this,'9')">9</div><div class="cal-day today" onclick="selDay(this,'10')">10</div><div class="cal-day" onclick="selDay(this,'11')">11</div><div class="cal-day" onclick="selDay(this,'12')">12</div><div class="cal-day" onclick="selDay(this,'13')">13</div><div class="cal-day" onclick="selDay(this,'14')">14</div>
+          <div class="cal-day disabled">15</div><div class="cal-day" onclick="selDay(this,'16')">16</div><div class="cal-day" onclick="selDay(this,'17')">17</div><div class="cal-day" onclick="selDay(this,'18')">18</div><div class="cal-day" onclick="selDay(this,'19')">19</div><div class="cal-day" onclick="selDay(this,'20')">20</div><div class="cal-day" onclick="selDay(this,'21')">21</div>
+          <div class="cal-day disabled">22</div><div class="cal-day" onclick="selDay(this,'23')">23</div><div class="cal-day" onclick="selDay(this,'24')">24</div><div class="cal-day" onclick="selDay(this,'25')">25</div><div class="cal-day" onclick="selDay(this,'26')">26</div><div class="cal-day" onclick="selDay(this,'27')">27</div><div class="cal-day" onclick="selDay(this,'28')">28</div>
+        </div>
+        <div style="margin-top:18px;margin-bottom:10px;font-size:13px;font-weight:600;">Horários disponíveis</div>
+        <div class="time-slots">
+          <div class="time-slot unavailable">08:00</div>
+          <div class="time-slot" onclick="selTime(this,'09:00')">09:00</div>
+          <div class="time-slot" onclick="selTime(this,'09:30')">09:30</div>
+          <div class="time-slot unavailable">10:00</div>
+          <div class="time-slot" onclick="selTime(this,'10:30')">10:30</div>
+          <div class="time-slot unavailable">11:00</div>
+          <div class="time-slot" onclick="selTime(this,'11:30')">11:30</div>
+          <div class="time-slot" onclick="selTime(this,'14:00')">14:00</div>
+          <div class="time-slot" onclick="selTime(this,'14:30')">14:30</div>
+          <div class="time-slot unavailable">15:00</div>
+          <div class="time-slot" onclick="selTime(this,'15:30')">15:30</div>
+          <div class="time-slot" onclick="selTime(this,'16:00')">16:00</div>
+          <div class="time-slot unavailable">16:30</div>
+          <div class="time-slot" onclick="selTime(this,'17:00')">17:00</div>
+          <div class="time-slot" onclick="selTime(this,'17:30')">17:30</div>
+        </div>
+      </div>
+      <div class="booking-nav"><button class="btn-back" onclick="goStep(2)">← Voltar</button><button class="btn-next" onclick="goStep(4)">Próximo →</button></div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="bstep4" style="display:none">
+      <div class="booking-card">
+        <div class="booking-title">Seus dados</div>
+        <div class="booking-sub">Preencha para finalizar o agendamento</div>
+        <div class="form-row">
+          <div class="form-group"><label>Nome completo</label><input type="text" placeholder="Seu nome"></div>
+          <div class="form-group"><label>WhatsApp</label><input type="text" placeholder="(11) 99999-9999"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>E-mail</label><input type="text" placeholder="seu@email.com"></div>
+          <div class="form-group"><label>Como nos conheceu?</label><select><option>Instagram</option><option>Google</option><option>Indicação</option><option>Passando na rua</option></select></div>
+        </div>
+        <div class="form-group"><label>Observações (opcional)</label><textarea style="height:60px;resize:none;" placeholder="Ex: cabelo sensível, preferências..."></textarea></div>
+        <div class="booking-summary">
+          <div class="summary-title">RESUMO DO AGENDAMENTO</div>
+          <div class="summary-row"><span>Serviço</span><span id="sum-serv">—</span></div>
+          <div class="summary-row"><span>Profissional</span><span id="sum-prof">—</span></div>
+          <div class="summary-row"><span>Data e hora</span><span id="sum-dt">—</span></div>
+          <div class="summary-row"><span>Duração</span><span id="sum-dur">—</span></div>
+          <div class="summary-total"><span>Valor</span><span id="sum-price">Sob consulta</span></div>
+        </div>
+      </div>
+      <div class="booking-nav"><button class="btn-back" onclick="goStep(3)">← Voltar</button><button class="btn-next" onclick="goStep(5)" style="background:#2e7d32;">✓ Confirmar</button></div>
+    </div>
+
+    <!-- Step 5 -->
+    <div id="bstep5" style="display:none">
+      <div class="booking-card">
+        <div class="confirm-wrap">
+          <div class="confirm-icon">✅</div>
+          <div style="font-family:var(--font-h);font-size:22px;margin-bottom:6px;">Agendamento Confirmado!</div>
+          <div style="font-size:13px;color:var(--gray-500);margin-bottom:12px;">Seu código de confirmação</div>
+          <div class="confirm-code">BRP-7483</div>
+          <div style="font-size:13px;color:var(--gray-500);margin:16px 0;line-height:1.7;">Confirmação enviada para seu <strong>WhatsApp</strong> e <strong>e-mail</strong>.<br>Você receberá um lembrete 24h antes.</div>
+          <div style="background:var(--gray-100);border-radius:8px;padding:14px;margin-bottom:20px;text-align:left;">
+            <div style="font-size:11px;color:var(--gray-500);margin-bottom:6px;">DETALHES</div>
+            <div style="font-size:14px;font-weight:600;margin-bottom:4px;" id="conf-serv"></div>
+            <div style="font-size:12px;color:var(--gray-500);" id="conf-dt"></div>
+          </div>
+          <button class="btn-gold" onclick="goStep(1);resetBooking()">Fazer Novo Agendamento</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD ══ -->
+<div class="tab-panel" id="tab-dashboard">
+  <div class="dash-wrap">
+    <div class="dash-sidebar">
+      <div class="dash-logo"><p>Beleza Rara</p><span>Painel Admin</span></div>
+      <div class="dash-nav">
+        <button class="active"><span>📊</span> Dashboard</button>
+        <button><span>📅</span> Agenda</button>
+        <button><span>👥</span> Clientes</button>
+        <button><span>✂️</span> Serviços</button>
+        <button><span>👩</span> Profissionais</button>
+        <button><span>📋</span> Relatórios</button>
+        <button><span>⚙️</span> Config.</button>
+      </div>
+    </div>
+    <div class="dash-main">
+      <div class="dash-header">
+        <div><div class="dash-title">Visão Geral</div><div class="dash-date">Sexta-feira, 9 de maio de 2026</div></div>
+        <button class="nav-cta" style="font-size:11px;">+ Novo Agendamento</button>
+      </div>
+      <div class="metrics">
+        <div class="metric-card"><div class="metric-label">RECEITA HOJE</div><div class="metric-value">R$ 1.840</div><div class="metric-delta">↑ 18% vs ontem</div></div>
+        <div class="metric-card"><div class="metric-label">ATENDIMENTOS</div><div class="metric-value">21</div><div class="metric-delta">↑ 4 a mais que ontem</div></div>
+        <div class="metric-card"><div class="metric-label">OCUPAÇÃO</div><div class="metric-value">89%</div><div class="metric-delta">↑ 12% vs semana passada</div></div>
+        <div class="metric-card"><div class="metric-label">NO-SHOWS</div><div class="metric-value">1</div><div class="metric-delta down">Meta: menos de 2/dia</div></div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-title">Agenda de Hoje <span>Ver completa →</span></div>
+          <div class="agenda-item"><div class="agenda-time">09:00</div><div class="agenda-dot" style="background:#6a1b9a;"></div><div class="agenda-info"><div class="agenda-name">Ana Paula R.</div><div class="agenda-serv">Balayage · Kelly</div></div><span class="agenda-status status-done">Concluído</span></div>
+          <div class="agenda-item"><div class="agenda-time">10:00</div><div class="agenda-dot" style="background:#6a1b9a;"></div><div class="agenda-info"><div class="agenda-name">Carlos Silva</div><div class="agenda-serv">Corte Masculino · Feijão</div></div><span class="agenda-status status-done">Concluído</span></div>
+          <div class="agenda-item"><div class="agenda-time">14:00</div><div class="agenda-dot" style="background:#e65100;"></div><div class="agenda-info"><div class="agenda-name">Mariana Costa</div><div class="agenda-serv">Baby Liss · Veronica</div></div><span class="agenda-status status-conf">Confirmado</span></div>
+          <div class="agenda-item"><div class="agenda-time">15:30</div><div class="agenda-dot" style="background:#e65100;"></div><div class="agenda-info"><div class="agenda-name">Bianca Souza</div><div class="agenda-serv">Progressiva · Janaina</div></div><span class="agenda-status status-conf">Confirmado</span></div>
+          <div class="agenda-item"><div class="agenda-time">17:00</div><div class="agenda-dot" style="background:#999;"></div><div class="agenda-info"><div class="agenda-name">Pedro Lima</div><div class="agenda-serv">Corte Waves · Yuri</div></div><span class="agenda-status status-pend">Pendente</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="dash-card">
+            <div class="dash-card-title">Receita da Semana</div>
+            <div class="bar-chart">
+              <div class="bar-col"><div class="bar-val">1.2k</div><div class="bar" style="height:46px;"></div><div class="bar-label">Seg</div></div>
+              <div class="bar-col"><div class="bar-val">1.6k</div><div class="bar" style="height:60px;"></div><div class="bar-label">Ter</div></div>
+              <div class="bar-col"><div class="bar-val">1.4k</div><div class="bar" style="height:52px;"></div><div class="bar-label">Qua</div></div>
+              <div class="bar-col"><div class="bar-val">1.9k</div><div class="bar" style="height:70px;"></div><div class="bar-label">Qui</div></div>
+              <div class="bar-col"><div class="bar-val">1.8k</div><div class="bar" style="height:64px;background:var(--gold-dark);"></div><div class="bar-label">Sex</div></div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Top Serviços</div>
+            <div class="top-service"><span class="ts-rank">1</span><div class="ts-bar-wrap"><div class="ts-name">Balayage</div><div class="ts-bar-bg"><div class="ts-bar-fill" style="width:85%;"></div></div></div><span class="ts-val">R$ 3.6k</span></div>
+            <div class="top-service"><span class="ts-rank">2</span><div class="ts-bar-wrap"><div class="ts-name">Progressiva</div><div class="ts-bar-bg"><div class="ts-bar-fill" style="width:68%;"></div></div></div><span class="ts-val">R$ 2.5k</span></div>
+            <div class="top-service"><span class="ts-rank">3</span><div class="ts-bar-wrap"><div class="ts-name">Corte Masculino</div><div class="ts-bar-bg"><div class="ts-bar-fill" style="width:52%;"></div></div></div><span class="ts-val">R$ 1.9k</span></div>
+            <div class="top-service"><span class="ts-rank">4</span><div class="ts-bar-wrap"><div class="ts-name">Baby Liss</div><div class="ts-bar-bg"><div class="ts-bar-fill" style="width:38%;"></div></div></div><span class="ts-val">R$ 1.4k</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEO ══ -->
+<div class="tab-panel" id="tab-seo">
+  <div class="seo-wrap">
+    <div style="margin-bottom:22px;"><div class="section-title">SEO & Presença Digital</div><div style="font-size:13px;color:var(--gray-500);">Performance de busca orgânica do Beleza Rara</div></div>
+    <div class="seo-grid">
+      <div class="seo-card">
+        <div class="seo-card-title">🟢 Score Lighthouse Mobile</div>
+        <div class="lh-metrics">
+          <div class="lh-metric"><div class="val">96</div><div class="lbl">Performance</div></div>
+          <div class="lh-metric"><div class="val">98</div><div class="lbl">SEO</div></div>
+          <div class="lh-metric"><div class="val">94</div><div class="lbl">Acessib.</div></div>
+          <div class="lh-metric"><div class="val">92</div><div class="lbl">Práticas</div></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px;">Core Web Vitals</div>
+        <div class="cwv-row"><span style="color:var(--gray-500);">LCP</span><span>1.8s ✓</span></div>
+        <div class="cwv-row"><span style="color:var(--gray-500);">INP</span><span>95ms ✓</span></div>
+        <div class="cwv-row"><span style="color:var(--gray-500);">CLS</span><span>0.04 ✓</span></div>
+      </div>
+      <div class="seo-card">
+        <div class="seo-card-title">🔑 Ranking Google</div>
+        <div class="keyword-row"><span>salão beleza Jaraguá SP</span><div class="kw-pos pos-top">1</div></div>
+        <div class="keyword-row"><span>barbeiro Jaraguá São Paulo</span><div class="kw-pos pos-top">2</div></div>
+        <div class="keyword-row"><span>balayage Jaraguá SP</span><div class="kw-pos pos-top">3</div></div>
+        <div class="keyword-row"><span>tranças Jaraguá SP</span><div class="kw-pos pos-mid">4</div></div>
+        <div class="keyword-row"><span>progressiva Jaraguá SP</span><div class="kw-pos pos-mid">5</div></div>
+        <div class="keyword-row"><span>maquiagem Jaraguá SP</span><div class="kw-pos pos-top">2</div></div>
+      </div>
+      <div class="seo-card">
+        <div class="seo-card-title">📄 Preview no Google</div>
+        <div class="meta-preview">
+          <div class="meta-url">belezarara.com.br</div>
+          <div class="meta-title">Beleza Rara Profissional Hair — Jaraguá, SP</div>
+          <div class="meta-desc">Salão de beleza completo em Jaraguá, São Paulo. Cabelo, maquiagem, estética e barbearia. Agende online 24h. ⭐ 4.9 · Estr. das Taipas, 528</div>
+        </div>
+        <div class="schema-block">
+<span class="schema-key">"@type"</span>: <span class="schema-val">"HairSalon"</span>,
+<span class="schema-key">"name"</span>: <span class="schema-val">"Beleza Rara Profissional Hair"</span>,
+<span class="schema-key">"address"</span>: <span class="schema-val">"Estr. das Taipas, 528 - Jaraguá"</span>,
+<span class="schema-key">"aggregateRating"</span>: { <span class="schema-key">"ratingValue"</span>: <span class="schema-val">"4.9"</span> }</div>
+      </div>
+      <div class="seo-card">
+        <div class="seo-card-title">✅ Checklist SEO</div>
+        <div class="checklist">
+          <div>✅ Meta title e description em todas as páginas</div>
+          <div>✅ Sitemap.xml automático</div>
+          <div>✅ Schema HairSalon + LocalBusiness</div>
+          <div>✅ Google Business Profile integrado</div>
+          <div>✅ Google Search Console conectado</div>
+          <div>✅ Open Graph para redes sociais</div>
+          <div>✅ URLs amigáveis em pt-BR</div>
+          <div>✅ SSL (HTTPS) ativo</div>
+          <div style="color:#e65100;">⏳ Blog de conteúdo (fase 2)</div>
+          <div style="color:#e65100;">⏳ Link building local (fase 2)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ANALYTICS ══ -->
+<div class="tab-panel" id="tab-analytics">
+  <div class="an-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+      <div><div class="section-title">Analytics</div><div style="font-size:13px;color:var(--gray-500);">Tráfego, conversão e comportamento</div></div>
+      <div class="an-filters">
+        <button class="an-filter" onclick="setFilter(this)">7 dias</button>
+        <button class="an-filter active" onclick="setFilter(this)">30 dias</button>
+        <button class="an-filter" onclick="setFilter(this)">3 meses</button>
+      </div>
+    </div>
+    <div class="an-metrics">
+      <div class="metric-card"><div class="metric-label">SESSÕES</div><div class="metric-value">4.281</div><div class="metric-delta">↑ 34% vs anterior</div></div>
+      <div class="metric-card"><div class="metric-label">AGENDAMENTOS</div><div class="metric-value">187</div><div class="metric-delta">↑ 41% canal digital</div></div>
+      <div class="metric-card"><div class="metric-label">CONVERSÃO</div><div class="metric-value">4,4%</div><div class="metric-delta">↑ 1.2pp vs mês passado</div></div>
+      <div class="metric-card"><div class="metric-label">TICKET MÉDIO</div><div class="metric-value">R$ 148</div><div class="metric-delta">↑ 8% vs mês passado</div></div>
+    </div>
+    <div class="an-grid">
+      <div>
+        <div class="an-card" style="margin-bottom:14px;">
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Visitas × Agendamentos (30 dias)</div>
+          <div class="legend"><div class="legend-item"><div class="legend-dot" style="background:#3b82f6;"></div>Visitas</div><div class="legend-item"><div class="legend-dot" style="background:var(--gold);"></div>Agendamentos</div></div>
+          <div class="an-chart">
+            <div class="an-bar-col"><div class="an-bar visits" style="height:55px;"></div><div class="an-bar bookings" style="height:18px;"></div><div class="an-bar-lbl">S1</div></div>
+            <div class="an-bar-col"><div class="an-bar visits" style="height:70px;"></div><div class="an-bar bookings" style="height:24px;"></div><div class="an-bar-lbl">S2</div></div>
+            <div class="an-bar-col"><div class="an-bar visits" style="height:88px;"></div><div class="an-bar bookings" style="height:32px;"></div><div class="an-bar-lbl">S3</div></div>
+            <div class="an-bar-col"><div class="an-bar visits" style="height:95px;"></div><div class="an-bar bookings" style="height:40px;"></div><div class="an-bar-lbl">S4</div></div>
+            <div class="an-bar-col"><div class="an-bar visits" style="height:110px;"></div><div class="an-bar bookings" style="height:48px;"></div><div class="an-bar-lbl">S5</div></div>
+            <div class="an-bar-col"><div class="an-bar visits" style="height:85px;"></div><div class="an-bar bookings" style="height:35px;"></div><div class="an-bar-lbl">S6</div></div>
+            <div class="an-bar-col"><div class="an-bar visits" style="height:120px;"></div><div class="an-bar bookings" style="height:52px;"></div><div class="an-bar-lbl">S7</div></div>
+          </div>
+        </div>
+        <div class="an-card">
+          <div style="font-size:13px;font-weight:600;margin-bottom:12px;">Funil de Conversão</div>
+          <div class="funnel-step"><div class="funnel-name">Visitaram</div><div class="funnel-bar-bg"><div class="funnel-bar-fill" style="width:100%;"></div></div><div class="funnel-pct">4.281</div></div>
+          <div class="funnel-step"><div class="funnel-name">Viram serviços</div><div class="funnel-bar-bg"><div class="funnel-bar-fill" style="width:74%;"></div></div><div class="funnel-pct">74%</div></div>
+          <div class="funnel-step"><div class="funnel-name">Iniciaram agenda</div><div class="funnel-bar-bg"><div class="funnel-bar-fill" style="width:28%;"></div></div><div class="funnel-pct">28%</div></div>
+          <div class="funnel-step"><div class="funnel-name">Confirmaram</div><div class="funnel-bar-bg"><div class="funnel-bar-fill" style="width:16%;background:#2e7d32;"></div></div><div class="funnel-pct" style="color:#2e7d32;">4,4%</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="an-card">
+          <div style="font-size:13px;font-weight:600;margin-bottom:12px;">Origem do Tráfego</div>
+          <div class="source-row"><div class="source-dot" style="background:#4285F4;"></div><span style="flex:1;">Google Orgânico</span><div class="source-bar"><div class="source-fill" style="width:68%;background:#4285F4;opacity:.7;"></div></div><span style="font-size:12px;font-weight:700;min-width:34px;text-align:right;">68%</span></div>
+          <div class="source-row"><div class="source-dot" style="background:#E1306C;"></div><span style="flex:1;">Instagram</span><div class="source-bar"><div class="source-fill" style="width:18%;background:#E1306C;opacity:.7;"></div></div><span style="font-size:12px;font-weight:700;min-width:34px;text-align:right;">18%</span></div>
+          <div class="source-row"><div class="source-dot" style="background:#25D366;"></div><span style="flex:1;">WhatsApp / Direto</span><div class="source-bar"><div class="source-fill" style="width:9%;background:#25D366;opacity:.7;"></div></div><span style="font-size:12px;font-weight:700;min-width:34px;text-align:right;">9%</span></div>
+          <div class="source-row"><div class="source-dot" style="background:#888;"></div><span style="flex:1;">Outros</span><div class="source-bar"><div class="source-fill" style="width:5%;background:#888;opacity:.7;"></div></div><span style="font-size:12px;font-weight:700;min-width:34px;text-align:right;">5%</span></div>
+        </div>
+        <div class="an-card">
+          <div style="font-size:13px;font-weight:600;margin-bottom:12px;">Dispositivos</div>
+          <div style="display:flex;justify-content:space-around;text-align:center;padding:8px 0;">
+            <div><div style="font-size:24px;font-weight:700;color:var(--gold-dark);">78%</div><div style="font-size:11px;color:var(--gray-500);margin-top:4px;">📱 Mobile</div></div>
+            <div><div style="font-size:24px;font-weight:700;">17%</div><div style="font-size:11px;color:var(--gray-500);margin-top:4px;">💻 Desktop</div></div>
+            <div><div style="font-size:24px;font-weight:700;">5%</div><div style="font-size:11px;color:var(--gray-500);margin-top:4px;">📟 Tablet</div></div>
+          </div>
+        </div>
+        <div class="an-card">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Horários de Pico</div>
+          <div style="font-size:11px;color:var(--gray-500);margin-bottom:8px;">Agendamentos por hora</div>
+          <div style="display:flex;align-items:flex-end;gap:3px;height:52px;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:100%;height:10px;background:var(--gold);opacity:.3;border-radius:2px 2px 0 0;"></div><div style="font-size:9px;color:var(--gray-500);">8h</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:100%;height:22px;background:var(--gold);opacity:.5;border-radius:2px 2px 0 0;"></div><div style="font-size:9px;color:var(--gray-500);">9h</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:100%;height:32px;background:var(--gold);opacity:.7;border-radius:2px 2px 0 0;"></div><div style="font-size:9px;color:var(--gray-500);">10h</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:100%;height:16px;background:var(--gold);opacity:.4;border-radius:2px 2px 0 0;"></div><div style="font-size:9px;color:var(--gray-500);">14h</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:100%;height:44px;background:var(--gold);border-radius:2px 2px 0 0;"></div><div style="font-size:9px;color:var(--gray-500);">20h</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:100%;height:50px;background:var(--gold);border-radius:2px 2px 0 0;"></div><div style="font-size:9px;color:var(--gray-500);">21h</div></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:100%;height:38px;background:var(--gold);opacity:.8;border-radius:2px 2px 0 0;"></div><div style="font-size:9px;color:var(--gray-500);">22h</div></div>
+          </div>
+          <div style="font-size:11px;color:#e65100;margin-top:8px;">🔥 Pico às 21h — clientes agendam à noite</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+var bkServices = [
+  {cat:'cabelo', icon:'✂️', name:'Corte Feminino', dur:'1h', price:'Sob consulta'},
+  {cat:'cabelo', icon:'🎨', name:'Coloração / Tonalização', dur:'1h', price:'Sob consulta'},
+  {cat:'cabelo', icon:'💆', name:'Hidratação', dur:'30min', price:'Sob consulta'},
+  {cat:'cabelo', icon:'🧴', name:'Escova Progressiva', dur:'2h30', price:'Sob consulta'},
+  {cat:'cabelo', icon:'✨', name:'Balayage', dur:'2h', price:'Sob consulta'},
+  {cat:'cabelo', icon:'🌀', name:'Baby Liss / Cachos', dur:'1h30', price:'Sob consulta'},
+  {cat:'cabelo', icon:'🌟', name:'Penteado', dur:'2h', price:'Sob consulta'},
+  {cat:'cabelo', icon:'💫', name:'Mechas', dur:'3h', price:'Sob consulta'},
+  {cat:'cabelo', icon:'🪢', name:'Trança Box Braid', dur:'6h', price:'Sob consulta'},
+  {cat:'cabelo', icon:'💎', name:'Alisamento Orgânico', dur:'3h', price:'Sob consulta'},
+  {cat:'cabelo', icon:'🧬', name:'Botox Orgânico', dur:'2h30', price:'Sob consulta'},
+  {cat:'cabelo', icon:'🔗', name:'Mega Hair Fio a Fio', dur:'4h', price:'Sob consulta'},
+  {cat:'cabelo', icon:'🎯', name:'Cauterização Capilar', dur:'45min', price:'Sob consulta'},
+  {cat:'cabelo', icon:'💧', name:'Escova Simples', dur:'30min', price:'Sob consulta'},
+  {cat:'cabelo', icon:'🌊', name:'Decapagem / Descoloração', dur:'2h', price:'Sob consulta'},
+  {cat:'masculino', icon:'💈', name:'Corte Masculino', dur:'1h', price:'Sob consulta'},
+  {cat:'masculino', icon:'⚡', name:'Corte a Máquina', dur:'1h', price:'Sob consulta'},
+  {cat:'masculino', icon:'✏️', name:'Desenho', dur:'40min', price:'Sob consulta'},
+  {cat:'masculino', icon:'🌊', name:'Corte Waves', dur:'1h', price:'Sob consulta'},
+  {cat:'masculino', icon:'🎯', name:'Pezinho', dur:'20min', price:'Sob consulta'},
+  {cat:'masculino', icon:'🧴', name:'Botox Masculino', dur:'2h', price:'Sob consulta'},
+  {cat:'masculino', icon:'🏔️', name:'Corte Nudred', dur:'1h', price:'Sob consulta'},
+  {cat:'estetica', icon:'🌿', name:'Aplicação de Henna nos Fios', dur:'30min', price:'Sob consulta'},
+  {cat:'estetica', icon:'🪒', name:'Sobrancelha Masculina', dur:'15min', price:'Sob consulta'},
+  {cat:'maquiagem', icon:'💄', name:'Maquiagem', dur:'1h', price:'Sob consulta'},
+  {cat:'sobrancelha', icon:'🪮', name:'Design de Sobrancelha', dur:'30min', price:'Sob consulta'},
+];
+
+var profissionais = [
+  {nome:'Feijão', cargo:'Barbeiro', cor:'#E3F2FD', emoji:'👨', cat:'barbeiro'},
+  {nome:'Fredy', cargo:'Barbeiro', cor:'#E8F5E9', emoji:'👨‍🦱', cat:'barbeiro'},
+  {nome:'Pedrão', cargo:'Barbeiro', cor:'#FFF3E0', emoji:'🧔', cat:'barbeiro'},
+  {nome:'Yuri', cargo:'Barbeiro', cor:'#F3E5F5', emoji:'👦', cat:'barbeiro'},
+  {nome:'Janaina', cargo:'Cabeleireira', cor:'#FFF8E1', emoji:'👩', cat:'cabeleireira'},
+  {nome:'Kelly', cargo:'Cabeleireira', cor:'#FCE4EC', emoji:'👩‍🦱', cat:'cabeleireira'},
+  {nome:'Veronica', cargo:'Cabeleireira', cor:'#E8EAF6', emoji:'👩‍🦳', cat:'cabeleireira'},
+  {nome:'Andréia', cargo:'Cabeleireira', cor:'#E0F7FA', emoji:'👩‍🦰', cat:'cabeleireira'},
+  {nome:'Sem preferência', cargo:'Primeiro disponível', cor:'#f0f0f0', emoji:'⭐', cat:'any'},
+];
+
+var bk = {service:'', dur:'', prof:'', day:'', time:''};
+var currentBkCat = 'todos';
+var currentSearch = '';
+
+// ── RENDER BOOKING SERVICES ──
+function renderBkServices() {
+  var container = document.getElementById('bk-service-opts');
+  var filtered = bkServices.filter(function(s) {
+    var catOk = currentBkCat === 'todos' || s.cat === currentBkCat;
+    var searchOk = currentSearch === '' || s.name.toLowerCase().includes(currentSearch.toLowerCase());
+    return catOk && searchOk;
+  });
+  if (filtered.length === 0) {
+    container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--gray-500);font-size:13px;">Nenhum serviço encontrado.</div>';
+    return;
+  }
+  container.innerHTML = filtered.map(function(s) {
+    return '<button class="opt-btn" onclick="selService(this,\''+s.name+'\',\''+s.price+'\',\''+s.dur+'\')">'
+      +'<div class="opt-name">'+s.icon+' '+s.name+'</div>'
+      +'<div class="opt-meta">'+s.dur+'</div>'
+      +'<div class="opt-price">'+s.price+'</div>'
+      +'</button>';
+  }).join('');
+}
+
+// ── RENDER PROFISSIONAIS ──
+function renderProf(cat) {
+  var grid = document.getElementById('prof-grid');
+  var barbeiros = profissionais.filter(function(p){ return p.cat === 'barbeiro'; });
+  var cabeleireiras = profissionais.filter(function(p){ return p.cat === 'cabeleireira'; });
+  var any = profissionais.filter(function(p){ return p.cat === 'any'; });
+  var html = '';
+  if (barbeiros.length) {
+    html += '<div class="prof-section-label">💈 BARBEIROS</div>';
+    barbeiros.forEach(function(p){
+      html += '<div class="prof-opt" onclick="selProf(this,\''+p.nome+'\')">'
+        +'<div class="prof-av" style="background:'+p.cor+';">'+p.emoji+'</div>'
+        +'<div class="prof-nm">'+p.nome+'</div>'
+        +'<div class="prof-sp">'+p.cargo+'</div>'
+        +'</div>';
+    });
+  }
+  if (cabeleireiras.length) {
+    html += '<div class="prof-section-label">✂️ CABELEIREIRAS</div>';
+    cabeleireiras.forEach(function(p){
+      html += '<div class="prof-opt" onclick="selProf(this,\''+p.nome+'\')">'
+        +'<div class="prof-av" style="background:'+p.cor+';">'+p.emoji+'</div>'
+        +'<div class="prof-nm">'+p.nome+'</div>'
+        +'<div class="prof-sp">'+p.cargo+'</div>'
+        +'</div>';
+    });
+  }
+  any.forEach(function(p){
+    html += '<div class="prof-section-label" style="grid-column:1/-1;"></div>'
+      +'<div class="prof-opt" onclick="selProf(this,\''+p.nome+'\')">'
+      +'<div class="prof-av" style="background:'+p.cor+';">'+p.emoji+'</div>'
+      +'<div class="prof-nm">'+p.nome+'</div>'
+      +'<div class="prof-sp">'+p.cargo+'</div>'
+      +'</div>';
+  });
+  grid.innerHTML = html;
+}
+
+function filterBkCat(cat, btn) {
+  currentBkCat = cat;
+  document.querySelectorAll('.bk-cat-tab').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderBkServices();
+}
+function filterBkServices(val) {
+  currentSearch = val;
+  renderBkServices();
+}
+
+function selService(el, name, price, dur) {
+  document.querySelectorAll('#bk-service-opts .opt-btn').forEach(function(b){ b.classList.remove('selected'); });
+  el.classList.add('selected');
+  bk.service = name; bk.price = price; bk.dur = dur;
+}
+function selProf(el, name) {
+  document.querySelectorAll('.prof-opt').forEach(function(b){ b.classList.remove('selected'); });
+  el.classList.add('selected');
+  bk.prof = name;
+}
+function selDay(el, day) {
+  document.querySelectorAll('.cal-day').forEach(function(d){ d.classList.remove('selected'); });
+  el.classList.add('selected');
+  bk.day = day;
+}
+function selTime(el, time) {
+  document.querySelectorAll('.time-slot').forEach(function(t){ t.classList.remove('selected'); });
+  el.classList.add('selected');
+  bk.time = time;
+}
+
+function goStep(n) {
+  for (var i = 1; i <= 5; i++) {
+    var el = document.getElementById('bstep' + i);
+    if (el) el.style.display = i === n ? 'block' : 'none';
+  }
+  for (var i = 1; i <= 4; i++) {
+    var num = document.getElementById('sn' + i);
+    var lbl = document.getElementById('sl' + i);
+    if (!num) continue;
+    if (i < n) { num.className = 'step-num done'; num.textContent = '✓'; }
+    else if (i === n) { num.className = 'step-num active'; num.textContent = i; lbl.className = 'step-label active'; }
+    else { num.className = 'step-num pending'; num.textContent = i; lbl.className = 'step-label'; }
+  }
+  ['a','b','c'].forEach(function(l, i) {
+    var el = document.getElementById('sl-' + l);
+    if (el) el.className = 'step-line' + (n > i + 2 ? ' done' : '');
+  });
+  if (n === 2) renderProf();
+  if (n === 4) {
+    document.getElementById('sum-serv').textContent = bk.service || '—';
+    document.getElementById('sum-prof').textContent = bk.prof || '—';
+    document.getElementById('sum-dt').textContent = bk.day ? 'Jun/'+bk.day+' às '+(bk.time||'—') : '—';
+    document.getElementById('sum-dur').textContent = bk.dur || '—';
+    document.getElementById('sum-price').textContent = 'Sob consulta';
+  }
+  if (n === 5) {
+    document.getElementById('conf-serv').textContent = (bk.service||'—') + ' com ' + (bk.prof||'—');
+    document.getElementById('conf-dt').textContent = (bk.day ? 'Jun/'+bk.day+' às '+(bk.time||'—') : '—') + ' · ' + (bk.dur||'—');
+  }
+}
+
+function resetBooking() {
+  bk = {service:'', dur:'', prof:'', day:'', time:''};
+  currentBkCat = 'todos';
+  currentSearch = '';
+  document.querySelectorAll('.bk-cat-tab').forEach(function(b,i){ b.classList.toggle('active', i===0); });
+  var sb = document.querySelector('.search-box');
+  if (sb) sb.value = '';
+  renderBkServices();
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function filterServices(cat, btn) {
+  document.querySelectorAll('.cat-tab').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('#services-grid .service-card').forEach(function(card) {
+    card.style.display = (cat === 'todos' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+function setFilter(btn) {
+  document.querySelectorAll('.an-filter').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+// init
+renderBkServices();
+</script>
+</body>
+</html>
